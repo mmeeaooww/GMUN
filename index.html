@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GMUN session guide</title>
+<meta name="description" content="A one-page guide to how a Model UN session runs. Open the folder, read the rules of procedure, or sit in the room and run a simulated session. Made for the GIMFL Model United Nations club.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&family=Caveat:wght@500;600&family=Figtree:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f4b;--navy2:#16306b;--gold:#d9a928;--gold2:#f2d572;--goldd:#a9830f;--ink:#14181f;--paper:#fbf8f0;--kraft:#c99b63;--ok:#1d7a4d;--bad:#b3261e;
+--cin:Cinzel,"Cormorant Garamond",Georgia,serif;--serif:"EB Garamond","Cormorant Garamond",Georgia,serif;--disp:"Cormorant Garamond","EB Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--type:"Special Elite","Courier New",monospace;--hand:Caveat,"Bradley Hand",cursive;--sans:Figtree,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 var(--serif);overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* page */
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,48px)}
+.brand{display:flex;gap:12px;align-items:center;font:600 12px/1.25 var(--cin);letter-spacing:.12em;color:var(--navy);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;flex:none}
+.hd nav{display:flex;gap:22px;font:500 13px/1 var(--sans)}.hd nav a{color:var(--navy);text-decoration:none;padding:4px 0;border-bottom:1.5px solid var(--gold)}
+.stage{display:flex;flex-direction:column;align-items:center;padding:14px 18px 36px}
+.hint{font:600 30px/1 var(--hand);color:var(--navy);margin:34px 0 0;text-align:center}
+.hint::after{content:"";display:block;height:3px;width:64px;background:var(--gold);margin:8px auto 0;border-radius:2px}
+.again{font:600 22px/1 var(--hand);color:var(--navy);margin-top:14px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px}
+.foot{text-align:center;color:#6c7488;font:400 11px/1.5 var(--mono);padding:8px 16px 30px}
+
+/* the folder */
+.book{position:relative;width:min(1240px,94vw,calc((100vh - 150px)*1.58));min-width:780px;aspect-ratio:1.58;container-type:inline-size;perspective:2600px;transform:translateX(-25%);transition:transform 1.1s cubic-bezier(.5,.1,.2,1);--k:1cqw;--f:1cqw}
+.book.open{transform:none}
+.kr{background-color:var(--kraft);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.035 .7' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .06 0 0 0 .38 0'/></filter><rect width='100%25' height='100%25' filter='url(%23k)'/></svg>"),linear-gradient(100deg,rgba(255,255,255,.14),transparent 30%,rgba(60,30,0,.1))}
+.cover{position:absolute;right:0;top:0;width:50%;height:100%;z-index:2;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(var(--a,0deg));transition:transform .5s;display:block;cursor:pointer}
+.book:not(.open) .cover:hover,.book:not(.open) .cover:focus-visible{--a:-7deg}
+.cover:focus-visible{outline:0}.cover:focus-visible .cf{outline:3px solid var(--gold);outline-offset:5px}
+.book.open .cover{--a:-180deg;transition:transform 1.1s cubic-bezier(.5,.1,.2,1);cursor:default;pointer-events:none}
+.cf,.cb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf{border-radius:3px 12px 10px 3px;box-shadow:inset 0 0 0 1px rgba(90,55,15,.3),0 18px 30px -8px rgba(60,40,10,.4),2px 2px 0 #a8793f}
+.cb{transform:rotateY(180deg);border-radius:12px 3px 3px 10px;box-shadow:inset 0 0 0 1px rgba(90,55,15,.3),inset -10px 0 18px rgba(90,55,15,.2),0 18px 30px -8px rgba(60,40,10,.4)}
+.base{position:absolute;right:0;top:0;width:50%;height:100%;z-index:1;border-radius:3px 12px 10px 3px;box-shadow:inset 0 0 0 1px rgba(90,55,15,.3),inset 10px 0 18px rgba(90,55,15,.2),0 18px 30px -8px rgba(60,40,10,.4)}
+.crease{position:absolute;left:7%;top:0;bottom:0;width:2px;background:rgba(90,55,15,.22);box-shadow:1px 0 0 rgba(255,255,255,.2)}
+.tabg{position:absolute;right:calc(var(--k)*-1.6);top:11%;height:38%;width:calc(var(--k)*2.8);background:var(--gold);border-radius:0 9px 9px 0;writing-mode:vertical-rl;display:grid;place-items:center;font:600 calc(var(--k)*1.2)/1 var(--cin);letter-spacing:.22em;color:var(--navy);box-shadow:2px 1px 0 rgba(60,35,5,.35)}
+.bull{position:absolute;left:44%;top:calc(var(--k)*-4);width:calc(var(--k)*9);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.gclip{position:absolute;left:5%;bottom:3%;width:calc(var(--k)*2.6);transform:rotate(-8deg)}
+.lbl{position:absolute;left:50%;top:11%;transform:translateX(-50%);width:80%;background:#f7f1e1;border:1px solid #d9ccae;border-radius:calc(var(--k)*1.3);padding:calc(var(--k)*1.5) calc(var(--k)*1.8) calc(var(--k)*1.2);box-shadow:0 2px 4px rgba(60,35,5,.35);text-align:center;color:var(--navy);display:block}
+.lbl>span{display:block}
+.l1{display:flex!important;align-items:center;justify-content:center;gap:calc(var(--k)*.9);font:600 calc(var(--k)*.98)/1.25 var(--cin);letter-spacing:.1em;border-bottom:1px solid rgba(11,31,75,.3);padding-bottom:calc(var(--k)*1)}
+.l1 img{width:calc(var(--k)*3);height:calc(var(--k)*3);border-radius:50%;border:1px solid var(--gold);flex:none;background:#fff}
+.l2{font:italic 400 calc(var(--k)*1.35)/1.2 var(--disp);color:#6b5d3a;margin-top:calc(var(--k)*.9)}
+.l3{font:700 calc(var(--k)*5.4)/1 var(--cin);letter-spacing:.05em;margin:calc(var(--k)*.6) 0 calc(var(--k)*.5)}
+.l4{font:500 calc(var(--k)*1.1)/1.2 var(--cin);letter-spacing:.22em;color:var(--goldd)}
+.l5{display:flex!important;justify-content:space-between;gap:8px;margin-top:calc(var(--k)*1.4);padding-top:calc(var(--k)*.8);border-top:1px solid rgba(11,31,75,.25);font:400 calc(var(--k)*.88)/1.3 var(--type);color:#4a4636}
+.strip{position:absolute;left:7%;right:7%;top:62%;background:var(--gold);padding:calc(var(--k)*.65);box-shadow:0 2px 4px rgba(60,35,5,.4);display:block}
+.s1{display:block;background:var(--navy);color:var(--gold2);font:700 calc(var(--k)*2.2)/1 var(--cin);letter-spacing:.3em;text-align:center;padding:calc(var(--k)*1.3) 0 calc(var(--k)*1.2) .3em;border:1px solid rgba(242,213,114,.5)}
+.s2{display:block;text-align:center;font:italic 600 calc(var(--k)*1.3)/1.2 var(--disp);color:var(--navy);padding-top:calc(var(--k)*.7)}
+
+/* the spread inside */
+.spread{position:absolute;inset:0;z-index:3;display:none}
+.book.open .spread{display:block;animation:fi .6s .75s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.spread::before{content:"";position:absolute;left:49%;width:2%;top:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(60,30,0,.2),transparent);pointer-events:none}
+.it{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r,0deg));text-align:left;font:calc(var(--f)*1.08)/1.35 var(--type);color:#2a2418;transition:transform .25s,box-shadow .25s;display:block;box-shadow:0 1px 0 rgba(0,0,0,.12),0 8px 14px -2px rgba(60,35,5,.4)}
+.it>span{display:block}
+button.it{cursor:pointer}
+button.it:hover,button.it:focus-visible{transform:translateY(-1.2%) rotate(var(--r,0deg)) scale(1.025);z-index:8;box-shadow:0 1px 0 rgba(0,0,0,.12),0 16px 22px -2px rgba(60,35,5,.5)}
+.pc{position:absolute;width:calc(var(--f)*2.2);height:calc(var(--f)*6);pointer-events:none}
+.go{font:600 calc(var(--f)*2.3)/1 var(--hand);color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;margin-top:calc(var(--f)*.9)}
+
+.grid{box-shadow:none;filter:drop-shadow(0 4px 5px rgba(60,35,5,.35))}
+.grid .in{display:block;background-color:#fff;background-image:linear-gradient(rgba(11,31,75,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(11,31,75,.2) 1px,transparent 1px);background-size:calc(var(--f)*1.7) calc(var(--f)*1.7);padding:calc(var(--f)*2) calc(var(--f)*7) calc(var(--f)*2.2) calc(var(--f)*1.6);clip-path:polygon(0 0,100% 0,98% 12%,100% 25%,97% 40%,100% 55%,98% 70%,100% 85%,97% 100%,0 100%)}
+.note{font:600 calc(var(--f)*2.1)/1.05 var(--hand);color:var(--navy);display:block}.note+.note{margin-top:calc(var(--f)*.8);font-size:calc(var(--f)*1.8)}
+.pola{background:#fff;padding:calc(var(--f)*1.1) calc(var(--f)*1.1) calc(var(--f)*.8)}
+.pola .ph{display:block;aspect-ratio:1;background:#fff;border:1px solid #cfc7b3}.pola .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.cap2{font:600 calc(var(--f)*2.5)/1 var(--hand);color:var(--navy);text-align:center;margin:calc(var(--f)*.9) 0 calc(var(--f)*.3)}
+.pola .bull{left:36%;top:calc(var(--f)*-2.6);width:calc(var(--f)*5)}
+.gloss{background:#fbf8ee}
+.gloss .hdr{background:var(--navy);color:var(--gold2);padding:calc(var(--f)*1) calc(var(--f)*1.5);font:700 calc(var(--f)*1.45)/1 var(--cin);letter-spacing:.22em}
+.gloss .sub{padding:calc(var(--f)*.8) calc(var(--f)*1.5) 0;font:italic 500 calc(var(--f)*1.6)/1.2 var(--disp);color:#6b5d3a}
+.gloss .rows{padding:calc(var(--f)*.6) calc(var(--f)*1.5) 0}
+.gloss .rows span{display:block;border-bottom:1px solid rgba(11,31,75,.25);padding:calc(var(--f)*.6) 0;font-size:calc(var(--f)*1)}
+.gloss .rows i{display:block;font:normal 500 calc(var(--f)*.85)/1.2 var(--mono);color:var(--goldd)}
+.gloss .lab{margin:calc(var(--f)*1.2) calc(var(--f)*1.5) calc(var(--f)*1.4);background:var(--gold2);padding:calc(var(--f)*.8);text-align:center;font:600 calc(var(--f)*1.05)/1 var(--cin);letter-spacing:.16em;color:var(--navy)}
+.slip2{background:linear-gradient(#f6dd82,#e8bf45);padding:calc(var(--f)*1.4);border-top:calc(var(--f)*.5) solid var(--navy)}
+.slip2 .a{font:700 calc(var(--f)*1.7)/1 var(--cin);letter-spacing:.14em;color:var(--navy)}
+.slip2 .b{font:italic 600 calc(var(--f)*1.9)/1.1 var(--disp);color:var(--navy);margin:calc(var(--f)*.8) 0}
+.slip2 .c{font-size:calc(var(--f)*1)}
+.back{background:var(--navy);height:var(--h);box-shadow:0 8px 14px -2px rgba(60,35,5,.4)}
+.back::after{content:"";position:absolute;inset:calc(var(--f)*1) ;border:1px solid rgba(242,213,114,.55)}
+.agenda{height:var(--h);background:#dcc59b;display:flex!important;flex-direction:column;justify-content:flex-end;padding:calc(var(--f)*1.6);border:calc(var(--f)*.4) double rgba(11,31,75,.6)}
+.agenda b{font:700 calc(var(--f)*1.3)/1 var(--cin);letter-spacing:.16em;color:var(--navy);margin-bottom:calc(var(--f)*.4)}
+.agenda p{margin:0;font-size:calc(var(--f)*.95);line-height:1.35}
+.flyer{background:linear-gradient(#f6dd82,#e8bf45);padding:calc(var(--f)*1.5) calc(var(--f)*1.8)}
+.flyer b{font:700 calc(var(--f)*1.45)/1.15 var(--cin);letter-spacing:.06em;color:var(--navy)}
+.flyer ul{margin:calc(var(--f)*.7) 0 0;padding:0;list-style:none}.flyer li{padding-left:calc(var(--f)*1.4);position:relative;font-size:calc(var(--f)*1.08)}.flyer li::before{content:"";position:absolute;left:0;top:.55em;width:calc(var(--f)*.7);height:calc(var(--f)*.7);background:var(--navy);border-radius:50%}
+.rulesdoc{background:var(--paper);padding:calc(var(--f)*1.8) calc(var(--f)*2.2) calc(var(--f)*1.6);border-top:calc(var(--f)*.55) solid var(--navy)}
+.rulesdoc .t1{font:700 calc(var(--f)*1.7)/1.1 var(--cin);letter-spacing:.08em;color:var(--navy)}
+.rulesdoc .t2{font:italic 500 calc(var(--f)*1.7)/1.2 var(--disp);color:#4a4636;margin:calc(var(--f)*.5) 0 calc(var(--f)*.9);padding-bottom:calc(var(--f)*.8);border-bottom:3px double rgba(11,31,75,.4)}
+.rulesdoc .ls{columns:2;column-gap:calc(var(--f)*1.6);font:400 calc(var(--f)*.95)/1.6 var(--mono)}.rulesdoc .ls .li{display:block;white-space:nowrap}.rulesdoc .ls em{font-style:normal;color:var(--goldd)}
+.simdoc{background:var(--navy);color:#efe6cc;padding:calc(var(--f)*1.6) calc(var(--f)*2) calc(var(--f)*1.5) calc(var(--f)*5.6)}
+.simdoc::before{content:"";position:absolute;inset:calc(var(--f)*.7);border:1px solid rgba(242,213,114,.5);pointer-events:none}
+.ring{position:absolute;left:calc(var(--f)*1.3);top:50%;transform:translateY(-50%);width:calc(var(--f)*3);height:calc(var(--f)*14)}
+.simdoc .k{font:500 calc(var(--f)*.9)/1 var(--mono);letter-spacing:.18em;color:var(--gold2)}
+.simdoc .h{font:italic 500 calc(var(--f)*3.1)/1 var(--disp);color:var(--gold2);margin:calc(var(--f)*.5) 0}
+.simdoc .mini{display:block;width:70%;height:auto;margin:calc(var(--f)*.6) 0}
+.simdoc .d{font-size:calc(var(--f)*.98);color:#e9e0c6}
+.simdoc .go{color:var(--gold2);text-decoration-color:var(--gold2)}
+.map{background:#f1ebd9;padding:calc(var(--f)*1);text-decoration:none;color:var(--navy)}
+.map svg{display:block;width:100%;height:auto}.map .mt{font:600 calc(var(--f)*1.4)/1.1 var(--cin);letter-spacing:.06em;margin-top:calc(var(--f)*.6)}.map .ms{font-size:calc(var(--f)*.85);color:#6b5d3a}
+.map:hover,.map:focus-visible{transform:translateY(-1.2%) rotate(var(--r,0deg)) scale(1.03);z-index:8}
+
+/* reader: a fixed-size paper with index tabs on the right and pages you turn */
+.reader{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;padding:12px 64px 14px 18px}
+.rwrap{width:min(980px,100%);display:flex;flex-direction:column}
+.rbar{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mtabs{display:flex;gap:4px;align-items:flex-end}
+.mtab{font:600 13px/1 var(--cin);letter-spacing:.08em;padding:12px 20px 11px;border-radius:10px 10px 0 0;background:var(--c);color:var(--t);box-shadow:0 -1px 0 rgba(11,31,75,.25);transition:padding .2s}
+.mtab[aria-selected=true]{padding-top:18px}
+.rclose{font:500 12px/1 var(--mono);border:1px solid var(--navy);padding:10px 14px;color:var(--navy);background:#fff;margin-bottom:6px;white-space:nowrap}.rclose:hover{background:var(--navy);color:#fff}.rclose .short{display:none}
+.rmain{position:relative}
+.sheet{position:relative;height:min(690px,calc(100dvh - 120px));min-height:400px;color:var(--ink);background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");box-shadow:0 24px 60px rgba(11,31,75,.28),0 0 0 1px #d9d0b8}
+.sin{position:relative;height:100%;display:flex;flex-direction:column;padding:34px 72px 14px 80px}
+.sin::before{content:"";position:absolute;left:21px;top:34px;bottom:34px;width:14px;background:radial-gradient(circle,var(--navy) 6.5px,transparent 7px) 0 0/14px 124px repeat-y}
+.sin::after{content:"";position:absolute;left:56px;top:0;bottom:0;width:1px;background:rgba(20,24,31,.18)}
+.stamp{position:absolute;top:22px;right:22px;font:500 14px/1 var(--mono);color:var(--navy);border:1px solid var(--navy);padding:7px 10px;background:rgba(251,248,240,.85);z-index:2}
+.code{position:absolute;right:16px;top:110px;writing-mode:vertical-rl;font:400 9px/1 var(--mono);letter-spacing:.16em;color:rgba(20,24,31,.7)}
+.pgbody{flex:1;min-height:0;overflow:hidden;position:relative}
+.pgbody.tn{animation:tn .28s}.pgbody.tp{animation:tp .28s}
+@keyframes tn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes tp{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(20,24,31,.3);padding-top:10px;margin-top:8px;font:400 11px/1 var(--mono);letter-spacing:.06em}
+.pgb{font:500 12px/1 var(--mono);border:1px solid var(--navy);padding:9px 13px;color:var(--navy);background:transparent}
+.pgb:hover:not(:disabled){background:var(--navy);color:var(--gold2)}.pgb:disabled{opacity:.3;cursor:default}
+.rtabs{position:absolute;left:100%;top:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:22px 0;z-index:3}
+.rtab{flex:0 1 auto;min-height:0;overflow:hidden;white-space:nowrap;writing-mode:vertical-rl;width:34px;padding:12px 0;font:500 14px/34px var(--serif);border-radius:0 24px 24px 0/0 40px 40px 0;background:var(--c);color:var(--t);transition:transform .25s;box-shadow:2px 0 0 rgba(11,31,75,.3)}
+.rtab:hover{transform:translateX(4px)}.rtab[aria-selected=true]{transform:translateX(9px);font-weight:600}
+
+
+/* the folder is the book: sheet inside, menus as tabs on the right edge */
+.spread::before{display:none}
+.rd{position:absolute;left:3%;right:7.5%;top:7.5%;bottom:3.5%}
+.rd .sheet{height:100%;min-height:0}
+.rd .rtabs{left:100%}
+.spread .rclose{position:absolute;left:3%;top:1.6%;margin:0;padding:6px 11px;font-size:11px;z-index:4;background:rgba(255,255,255,.9)}
+.rtab{font-size:15px}
+.toc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;font:500 19px/1.2 var(--serif);padding:9px 0;border-bottom:1px dotted rgba(20,24,31,.4);color:var(--navy)}
+.toc i{font:400 12px/1 var(--mono);color:#6b5d3a;font-style:normal;white-space:nowrap}.toc:hover,.toc:focus-visible{color:var(--goldd)}
+.wl{width:78px;height:78px;border-radius:50%;border:2px solid var(--gold);background:#fff;display:block;margin:0 0 12px}
+.gobar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.pgbody .fig{display:block;width:auto;max-width:100%;max-height:clamp(110px,29dvh,300px)}
+@media(min-width:900px){.game .gbody{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media(min-width:900px) and (max-height:820px){
+.game .gbody{display:flex;flex-direction:row;gap:22px}.game .gbody>*{flex:1 1 0;min-width:0}
+.game .ans{display:inline-block;align-self:flex-start}
+.game[data-ph="0"] .qa{display:none}
+.game[data-ph="1"] .say,.game[data-ph="1"] .ans,.game[data-ph="1"] .groom{display:none}
+.game[data-ph="2"] .ans{display:none}
+.game[data-ph="1"] .gbody{display:block}
+.game .q{font-size:18px}.game .opt{font-size:15.5px;padding:8px 12px}.game .ln{font-size:15.5px}
+}
+.pp.staff{z-index:2}.pp.staff .nm{opacity:0}.pp.staff.away .nm{opacity:1}.book.open .tabg{display:none}.book.open~.hint,.book.open~.again{display:none}
+
+/* page contents */
+.h2{font:italic 400 clamp(34px,5vw,54px)/1 var(--disp);color:var(--navy);margin:0 0 14px;padding-right:110px}
+.lead{font-size:19.5px;line-height:1.45;margin:0 0 12px;max-width:60ch}
+.lb{font:500 12px/1 var(--mono);color:var(--navy);margin:16px 0 8px}
+.run{font:400 11px/1 var(--mono);color:rgba(20,24,31,.55);margin:0 0 12px;padding:4px 110px 8px 0;border-bottom:1px solid rgba(20,24,31,.2)}
+.st{display:grid;grid-template-columns:40px 1fr;padding:5px 0;max-width:64ch;font-size:17.5px;line-height:1.45}.st b{font:500 12px/2.2 var(--mono);color:var(--goldd)}
+.nt{margin:6px 0;padding:8px 12px;background:rgba(242,213,114,.38);border-left:3px solid var(--gold);font:400 12.5px/1.5 var(--mono);max-width:64ch}
+.ln{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 0;border-top:1px solid rgba(20,24,31,.16);max-width:64ch;font-size:16.5px;line-height:1.42}
+.ln b{font:400 11px/1.9 var(--mono);color:rgba(20,24,31,.6)}
+.ln.d span{color:var(--navy);font-style:italic}.ln.s span{color:rgba(20,24,31,.6);font-style:italic}
+.gt{padding:9px 0;border-top:1px solid rgba(20,24,31,.2);max-width:64ch}.gt b{display:block;font:italic 500 25px/1.1 var(--disp);color:var(--navy)}.gt span{font-size:16.5px;line-height:1.45}
+.btn{font:500 12px/1 var(--mono);border:1px solid var(--ink);padding:11px 15px;display:inline-block;text-decoration:none;color:var(--ink);background:transparent}
+.btn:hover{background:var(--ink);color:var(--paper)}.btn.pri{background:var(--navy);border-color:var(--navy);color:var(--gold2)}.btn.pri:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.fig{display:block;width:100%;max-width:480px;height:auto;margin:6px 0 8px}
+.rcbox .rw{position:relative;right:auto;top:auto;margin:16px 0 0 8px;transform:rotate(1.5deg)}
+.rw{width:218px;z-index:2}
+.rcpt{background:#f2d572;color:#2b2200;padding:20px 16px 14px;font:400 10.5px/1.5 var(--mono);clip-path:polygon(0 5%,5% 1%,12% 5%,21% 0,31% 5%,41% 1%,52% 5%,63% 0,75% 5%,86% 1%,100% 4%,100% 95%,93% 100%,82% 96%,70% 100%,58% 95%,45% 100%,33% 96%,20% 100%,9% 96%,0 100%)}
+.rh{display:block;font:500 25px/1 var(--mono);letter-spacing:.02em;margin:4px 0 12px}
+.rcpt dl{margin:0;border-top:1px dashed rgba(43,34,0,.5);padding-top:8px}.rcpt dt{color:rgba(43,34,0,.65);font-size:9px}.rcpt dd{margin:0 0 6px}
+.sg{border:2px solid var(--navy);margin-top:8px;padding:2px 4px;width:128px}.sg svg{display:block;width:100%;height:34px}
+.clip{position:absolute;right:6px;top:-12px;width:22px;height:60px;z-index:3}
+
+/* the game */
+.game{height:100%;display:flex;flex-direction:column}
+.gtop{padding-right:110px}.seg{display:flex;gap:4px}.seg i{flex:1;height:5px;background:rgba(20,24,31,.15)}.seg i.d{background:var(--gold)}.seg i.c{background:var(--navy)}
+.gst{font:500 12px/1 var(--mono);color:var(--navy);margin:10px 0 12px}
+.gbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.gleg{font:400 11px/1.5 var(--mono);color:rgba(20,24,31,.65);margin:8px 0 0}
+.gtext{min-height:0;display:flex;flex-direction:column;gap:6px}
+.ans{display:none;align-self:flex-start;margin-top:10px}
+.rep{display:none}.game[data-ph="2"] .rep{display:block}.game[data-ph="2"] .qa,.game[data-ph="2"] .say{display:none}
+.q{font:500 19px/1.35 var(--serif);margin:6px 0 0}
+.opts{display:grid;gap:7px;margin-top:10px}
+.opt{border:1px solid rgba(20,24,31,.4);border-left:4px solid var(--navy);padding:9px 13px;font-size:16px;line-height:1.35;background:rgba(255,255,255,.5)}
+.opt:hover{background:#fff;border-left-color:var(--gold)}.opt.ok{border-color:var(--ok);background:rgba(29,122,77,.14)}.opt.no{border-color:var(--bad);background:rgba(179,38,30,.1)}
+.hint2{font:400 12px/1.5 var(--mono);margin:8px 0 0;min-height:18px}.hint2.bad{background:var(--gold2);padding:6px 8px;color:#2b2200}.hint2.good{color:var(--ok)}
+.game .ln{font-size:16px}.game .ln:first-child{border-top:0}
+.groom{align-self:stretch;display:flex;flex-direction:column;min-height:0}
+.room{position:relative;flex:1;min-height:0;width:100%;container-type:size;border:1px solid rgba(20,24,31,.5);background-color:#fffdf7;background-image:linear-gradient(rgba(11,31,75,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,31,75,.07) 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+.room::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(242,213,114,.16),transparent 62%);pointer-events:none}
+.doorx{position:absolute;left:82%;top:0;transform:translateX(-50%);width:36px;height:6px;background:#14181f;color:transparent;font-size:0}
+.doorx::after{content:"Door";position:absolute;top:9px;left:50%;transform:translateX(-50%);font:400 9px/1 var(--mono);color:rgba(20,24,31,.55);letter-spacing:.1em}
+.dais{position:absolute;left:3%;top:3.5%;width:36%;height:15.5%;background:linear-gradient(#e9dfc3,#d8cba5);border:1px solid rgba(20,24,31,.35);box-shadow:0 2px 0 rgba(11,31,75,.25)}
+.pod{position:absolute;left:50%;top:19%;transform:translate(-50%,0);z-index:6;width:15cqh;min-width:48px;height:7.5cqh;min-height:20px;background:linear-gradient(#e2b73a,#c99b1d);color:var(--navy);display:grid;place-items:center;font:600 clamp(7px,2cqh,10px)/1 var(--mono);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.lamp{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);padding:3px 7px;font:400 clamp(8px,2.2cqh,10.5px)/1 var(--mono);color:var(--navy);border:1px solid rgba(20,24,31,.25)}
+.lamp i{width:8px;height:8px;border-radius:50%;background:var(--ok)}.lamp.off i{background:var(--bad)}
+.tally{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:8;background:var(--gold2);color:#2b2200;padding:7px 12px;font:400 11px/1.5 var(--mono);opacity:0;transition:opacity .3s;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}.tally.on{opacity:1}
+.pp{--u:clamp(.28px,min(.1478cqh,.15cqw),.8px);position:absolute;z-index:3;width:calc(96*var(--u));height:calc(96*var(--u));transform:translate(-50%,-50%);transition:left 1.3s ease-in-out,top 1.3s ease-in-out;pointer-events:none;color:var(--ink)}
+.pp .fgw{position:absolute;left:50%;top:0;width:calc(56*var(--u));height:calc(130*var(--u));transform:translateX(-50%);clip-path:inset(0 -40px calc(45*var(--u)) -40px);transition:clip-path .5s,transform .3s}
+.pp .fg{display:block;width:100%;height:100%;overflow:visible}
+.pp .pl,.pp .nt{opacity:0}.pp .pl{transition:opacity .25s}.pp.up .pl{opacity:1}.pp.up .ar{opacity:0}.pp.carry .nt{opacity:1}
+.pp .m2{display:none}.pp.talk .m1{display:none}.pp.talk .m2{display:block;animation:tk .38s steps(1) infinite}@keyframes tk{50%{opacity:0}}
+.pp .desk{position:absolute;left:50%;top:calc(66*var(--u));transform:translateX(-50%);width:calc(66*var(--u));height:calc(17*var(--u));background:linear-gradient(#f5efdc,#e2d8b8);border:1px solid rgba(20,24,31,.4);display:grid;place-items:center;font:500 calc(9.5*var(--u))/1 var(--mono);color:var(--navy);transition:opacity .4s;box-shadow:0 1.5px 0 rgba(11,31,75,.3);overflow:hidden;white-space:nowrap}
+.pp.chair .desk{background:linear-gradient(#e7c860,#d1a935)}.pp.me .desk{background:linear-gradient(#f2d572,#d9a928);box-shadow:0 0 0 2px rgba(217,169,40,.45),0 1.5px 0 rgba(11,31,75,.3)}
+.pp .nm{position:absolute;left:50%;top:calc(86*var(--u));transform:translateX(-50%);white-space:nowrap;font:500 calc(11.5*var(--u))/1 var(--serif);transition:top .5s;color:var(--ink)}
+.pp.free .fgw{clip-path:inset(0 -40px 0 -40px)}.pp.free .desk{opacity:0}.pp.free .nm{top:calc(134*var(--u))}.pp.free{z-index:5}
+.pp.staff .nm{color:#46546f}.pp.walk .fg{animation:wk .36s ease-in-out infinite}@keyframes wk{50%{transform:translateY(-3%)}}
+.pp.clap .fg{animation:cl .45s ease-in-out 6}@keyframes cl{50%{transform:translateY(-7%)}}
+.pp.sp{z-index:9}.room.mg .nm{opacity:0}
+.bub{position:absolute;z-index:9;width:max-content;max-width:calc(150*var(--u));background:#fff;border:1.2px solid var(--ink);border-radius:9px;padding:4px 7px;font:400 clamp(8.5px,calc(13*var(--u)),11.5px)/1.3 var(--mono);color:var(--ink);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s;box-shadow:0 2px 0 rgba(11,31,75,.2)}
+.pp.sp .bub{opacity:1;transform:none}
+.bub.bl{left:calc(100% - 20*var(--u));top:calc(8*var(--u))}.bub.br{right:calc(100% - 20*var(--u));top:calc(8*var(--u))}.bub.bu{left:50%;bottom:calc(100% - 8*var(--u));translate:-50% 0}
+@media(max-width:639px){.pp .nm,.pp .desk b{display:none}.pp.me .nm{display:block;font-size:9px;top:calc(86*var(--u));background:var(--gold);padding:1px 3px}.pp.me.free .nm{top:calc(134*var(--u))}.bub{font-size:9px}}
+@media(max-width:899px){.pp .desk{height:calc(10*var(--u))}}
+@media(min-width:640px) and (max-width:899px){.bub{font-size:11px}}
+.gend{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-right:0}
+.cert{background:var(--navy);color:#f3ecd6;padding:28px 34px;width:min(460px,100%);text-align:center;transform:rotate(-.6deg);box-shadow:0 3px 10px rgba(11,31,75,.3);outline:1px solid rgba(242,213,114,.5);outline-offset:-8px}
+.cert img{width:76px;height:76px;border-radius:50%;background:#fff;padding:2px;margin-bottom:10px}
+.cert .exh{font:italic 400 38px/1 var(--disp);color:var(--gold2);margin:0 0 12px}.cert p{margin:0 0 8px}
+
+/* small screens: the folder is one panel and the papers stack inside it */
+@media(max-width:899px){
+.book{width:min(400px,90vw);min-width:0;aspect-ratio:.79;transform:none;perspective:1800px;--k:2cqw;--f:clamp(11.5px,3.3cqw,15px)}
+.book.open{position:fixed;inset:0;width:auto;aspect-ratio:auto;z-index:30;perspective:none;transform:none}
+.cover{width:100%}.base{width:100%;inset:0;height:auto;bottom:0;border-radius:0}
+.book.open .cover{height:var(--h);opacity:0;transition:transform 1.1s cubic-bezier(.5,.1,.2,1),opacity .3s .7s}
+.base{position:absolute;top:0;left:0;right:0;bottom:0}
+.tabg{height:min(34%,180px)}
+.spread{position:absolute;inset:0;display:none}
+.book.open .spread{display:block}
+.rd{left:4px;right:34px;top:38px;bottom:6px}
+.spread .rclose{left:8px;top:6px;padding:6px 9px}
+.it{position:relative;left:auto;top:auto;width:100%;transform:rotate(var(--rm,0deg));font-size:calc(var(--f)*1.08)}
+button.it:hover,button.it:focus-visible{transform:rotate(var(--rm,0deg))}
+.grid,.pola,.agenda,.back{display:none!important}
+.flyer{order:1}.rulesdoc{order:2}.simdoc{order:3}.gloss{order:4}.slip2{order:5}.map{order:6;width:70%;margin-left:auto}
+.go{font-size:calc(var(--f)*2.4)}.note{font-size:calc(var(--f)*2.6)}
+.ring{height:calc(var(--f)*12)}
+.hint{font-size:26px;margin-top:26px}
+.mtab{font-size:11px;padding:11px 9px 10px;letter-spacing:.03em}.mtab[aria-selected=true]{padding-top:15px}
+.rclose{font-size:11px;padding:8px 9px;margin-bottom:4px}.rclose .long{display:none}.rclose .short{display:inline}
+.rmain{flex:1;min-height:0}
+.sheet{height:100%;min-height:0}
+.rtabs{padding:14px 0}
+.rtab{width:30px;font-size:12.5px;line-height:30px;padding:8px 0}.rd .rtabs{padding:12px 0}
+.sin{padding:26px 12px 10px 38px}.sin::before{left:10px}.sin::after{left:30px}
+.stamp{top:8px;right:8px;font-size:11px;padding:5px 7px}.code{display:none}
+.h2{font-size:36px;padding-right:90px;margin-bottom:10px}.run{padding-right:90px}
+.lead{font-size:18px}.st{grid-template-columns:34px 1fr;font-size:16.5px}.ln{grid-template-columns:58px 1fr;gap:8px;font-size:15.5px}
+.gtop{padding-right:80px}
+@media(max-height:720px){.h2{font-size:30px;margin-bottom:8px}.lead{font-size:16.5px;line-height:1.38;margin-bottom:8px}.st{font-size:15.5px;line-height:1.38;padding:3px 0}.ln{font-size:14.5px;padding:6px 0;line-height:1.36}.gt{padding:6px 0}.gt b{font-size:22px}.gt span{font-size:15px}.nt{font-size:11.5px;padding:6px 10px}.lb{margin:10px 0 6px}}
+.gbody{display:flex;flex-direction:column;gap:10px}
+.gleg{display:none}
+.groom{flex:1;min-height:140px}
+.ans{display:inline-block}
+.game[data-ph="0"] .qa{display:none}
+.game[data-ph="2"] .ans{display:none!important}
+.game[data-ph="1"] .say,.game[data-ph="1"] .ans,.game[data-ph="1"] .groom{display:none}
+.game .ln{font-size:15.5px}.q{font-size:18px}.opt{font-size:15.5px;padding:8px 11px}
+.hd nav{gap:14px}.brand span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- clean, quiet room (the folder keeps the reference language) ---- */
+:root{--un:#4a90d9}
+.room{background-color:#f6f9fd;background-image:none;border:1px solid rgba(11,31,75,.3);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(242,213,114,.55)}
+.room::before{background:radial-gradient(ellipse at 50% 58%,rgba(74,144,217,.12),transparent 65%)}
+.room::after{content:"";position:absolute;left:50%;top:50%;width:24cqh;height:24cqh;transform:translate(-50%,-50%);background:var(--logo) center/contain no-repeat;opacity:.08;pointer-events:none}
+.utab{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.dais{background:linear-gradient(#17356f,#0b1f4b);border:1px solid var(--gold);box-shadow:0 2px 0 rgba(11,31,75,.3)}
+.pod{background:linear-gradient(#17356f,#0b1f4b);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}
+.pp .desk{background:#fff;border:1px solid rgba(11,31,75,.45);border-top:2px solid var(--un);color:var(--navy)}
+.pp.chair .desk{background:var(--gold2);border-top-color:var(--gold)}
+.pp.me .desk{background:var(--gold2);border-color:var(--goldd);border-top:2px solid var(--gold)}
+.pp.d .nm{color:var(--navy)}.pp.chair .nm{color:var(--gold2)}
+.tally{background:var(--navy);color:var(--gold2)}.tally b{color:#fff}
+.bub{border-color:var(--navy);box-shadow:0 2px 0 rgba(74,144,217,.35)}
+
+.pp .seat{position:absolute;left:50%;top:calc(66*var(--u));width:calc(46*var(--u));height:calc(15*var(--u));transform:translateX(-50%);background:linear-gradient(#34456e,#1d2b4d);border-radius:calc(8*var(--u)) calc(8*var(--u)) calc(3*var(--u)) calc(3*var(--u));transition:opacity .4s}
+.pp.free .seat{opacity:0}
+.pp.d .nm{top:calc(86*var(--u));font-size:max(9px,calc(10*var(--u)));width:calc(76*var(--u));text-align:center;white-space:normal;line-height:1.05}
+.pp.d.free .nm{top:calc(134*var(--u))}
+.dk{--u:clamp(.28px,min(.1478cqh,.15cqw),.8px);position:absolute;z-index:2;transform:translate(-50%,-50%);width:max(46px,calc(52*var(--u)));height:calc(17*var(--u));display:grid;place-items:center;background:#fff;border:1px solid rgba(11,31,75,.45);border-top:2px solid var(--un);font:600 max(7.5px,calc(9.5*var(--u)))/1 var(--mono);letter-spacing:-.04em;color:var(--navy);box-shadow:0 1.5px 0 rgba(11,31,75,.25);white-space:nowrap;overflow:hidden}
+.dk.me{background:var(--gold2);border-color:var(--goldd);border-top:2px solid var(--gold)}
+@media(max-width:639px){.dk b{display:none}}
+.fig.seatmap{max-height:clamp(150px,calc(100dvh - 470px),340px);max-width:100%;width:auto}
+
+/* the passing note: white paper, club logo in the middle, folded below the country names */
+.nwrap{perspective:900px;margin:8px 0 6px}
+.note3{--nh:196px;--lg:64px;--fy:.62;position:relative;width:236px;height:var(--nh)}
+.note3 .top,.note3 .low{position:absolute;left:0;width:100%;background-color:#fff;background-repeat:no-repeat;background-size:var(--lg) var(--lg);background-position:center 0;border:1px solid #cfd6e4;box-sizing:border-box}
+.note3 .top{top:0;height:calc(var(--nh)*var(--fy));z-index:3;background-image:var(--logo);background-position:center calc(var(--nh)*.5 - var(--lg)/2);border-bottom:1px dashed #8d9ab8}
+.note3 .low{top:calc(var(--nh)*var(--fy));height:calc(var(--nh)*(1 - var(--fy)));z-index:5;transform-style:preserve-3d;transform-origin:top;transition:transform .8s cubic-bezier(.4,.1,.2,1);border-top:0;background-image:var(--logo);background-position:center calc(var(--nh)*.5 - var(--lg)/2 - var(--nh)*var(--fy));box-shadow:0 6px 14px rgba(11,31,75,.12)}
+.note3 .low .nbody{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative}
+.note3 .low::after{content:"";position:absolute;inset:-1px;background:#fff var(--logo) no-repeat center/calc(var(--lg)*.8) calc(var(--lg)*.8);border:1px solid #cfd6e4;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nwrap.folded .low,.nwrap.fold .low{transform:rotateX(180deg)}
+.ncty{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:12px;font:600 17px/1 var(--mono);color:var(--navy)}
+.ncty .arr{color:var(--goldd);font-family:var(--serif)}
+.fl{position:absolute;right:6px;bottom:2px;font:400 8.5px/1 var(--mono);color:#8d9ab8;letter-spacing:.1em}
+.nbody{padding:30px 14px 0;text-align:center;font:400 13px/1.35 var(--hand),var(--serif);color:#2a3350;overflow:hidden;height:100%;word-break:break-word}
+.nw{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.nctl{display:grid;gap:10px;min-width:210px;flex:1 1 210px;max-width:300px}
+.nctl label{display:grid;gap:4px;font:600 10px/1 var(--cin);letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+.nctl select,.nctl input{font:400 15px/1.3 var(--serif);padding:8px 10px;border:1px solid #b8c4dc;background:#fff;color:var(--ink);border-radius:2px;width:100%}
+@media(max-width:899px){.note3{width:200px;--nh:158px;--lg:52px}.ncty{font-size:15px;padding-top:9px}.nbody{padding-top:24px;font-size:12px}.nw{gap:12px}.nctl{gap:6px;min-width:0;flex:1 1 150px}.nctl select,.nctl input{padding:5px 8px;font-size:14px}}
+
+/* iPad and touch */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.rtab,.toc,.opt{touch-action:manipulation;-webkit-tap-highlight-color:rgba(217,169,40,.25)}
+@media(pointer:coarse){
+.pgb,.btn,.rclose{min-height:44px;padding-top:12px;padding-bottom:12px}
+.rtab{width:44px;font-size:16px}
+.opt{min-height:48px;padding-top:12px;padding-bottom:12px}
+.toc{min-height:44px}
+.ans,.sel,select,input{min-height:44px;font-size:16px}
+.rtab:hover,.rtab:hover:not([aria-selected=true]){transform:none}
+.pgb:hover:not(:disabled){background:transparent;color:var(--navy)}
+.pgb:active:not(:disabled){background:var(--navy);color:var(--gold2)}
+button.it:hover{transform:none}
+}
+@media(hover:none){.opt:hover{background:rgba(255,255,255,.5);border-left-color:var(--navy)}}
+.pp.chair .nm{display:none}
+.gtext{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:6px}
+.game .ans{position:sticky;bottom:0;z-index:5;box-shadow:0 0 0 8px var(--paper)}
+.game .rep .btn{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--paper)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171314"/><stop offset=".55" stop-color="#2a2425"/><stop offset="1" stop-color="#3c3536"/></linearGradient>
+ <filter id="gr" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="5" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 .12 0 0 0 0 .08 0 0 0 0 .1 .9 0 0 0 -.5" result="a"/><feComposite in="a" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+ <pattern id="pin" width="3" height="4" patternUnits="userSpaceOnUse"><rect width="3" height="4" fill="#14234f"/><rect width=".4" height="4" fill="#9fb0d6" opacity=".55"/></pattern>
+ <linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+ <symbol id="pcs" viewBox="0 0 22 64"><path d="M7 44V14a4.2 4.2 0 0 1 8.4 0v34a7.4 7.4 0 0 1-14.8 0V18" fill="none" stroke="#b8921a" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="bcl" viewBox="0 0 100 78"><path d="M26 38C20 2 80 2 74 38" fill="none" stroke="#9c9c9c" stroke-width="5" stroke-linecap="round"/><path d="M28 36C23 9 77 9 72 36" fill="none" stroke="#ececec" stroke-width="1.6"/><path d="M10 34h80l-4 28H14z" fill="url(#mg)" stroke="#6f6f6f" stroke-width="1.5"/><rect x="14" y="58" width="72" height="12" rx="2" fill="#7b7b7b"/></symbol>
+</defs></svg>
+
+<header class="hd">
+ <a class="brand" href="#" onclick="return false"><img id="lg" src="data:image/jpeg;base64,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" alt="GIMFL Model United Nations logo"><span>GIMFL Model<br>United Nations</span></a>
+ <nav><a href="https://www.instagram.com/gmun_gimfl?cnvx=MXE5Y2RxaHBwcTA5eQ==" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://gimfl-h.gne.go.kr/gimfl-h/cm/cntnts/cntntsView.do?mi=504652&cntntsId=9061" target="_blank" rel="noopener noreferrer">School site</a></nav>
+</header>
+
+<main class="stage">
+ <div class="book" id="book">
+  <div class="base kr"><span class="tabg">GMUN Files</span></div>
+
+  <button class="cover" id="cover" aria-label="Open the GMUN session guide folder" aria-expanded="false">
+   <span class="cf kr">
+    <span class="crease"></span>
+    <span class="tabg">GMUN Files</span>
+    <svg class="bull" viewBox="0 0 100 78" aria-hidden="true"><use href="#bcl"/></svg>
+    <span class="lbl">
+     <span class="l1"><img data-logo alt=""><b>The GIMFL Model<br>United Nations</b></span>
+     <span class="l2">Session Guide Division</span>
+     <span class="l3">GMUN</span>
+     <span class="l4">How a session works</span>
+     <span class="l5"><span>File no. 12938</span><span>Issued <span class="dt"></span></span></span>
+    </span>
+    <span class="strip"><span class="s1">Delegates only</span><span class="s2">Read before your first session</span></span>
+    <svg class="gclip" viewBox="0 0 22 64" aria-hidden="true"><use href="#pcs"/></svg>
+   </span>
+   <span class="cb kr"></span>
+  </button>
+
+  <div class="spread" id="spread">
+   <button class="rclose" id="rclose">Close the folder</button>
+   <div class="rd" id="rd">
+    <div class="sheet" id="sheet"><div class="sin"><span class="stamp" id="stamp"></span><span class="code" aria-hidden="true">GM 3984 7201 2938 4503 MD</span><div class="pgbody" id="pgbody"></div><div class="pager" id="pager"><button class="pgb" id="prev">Previous page</button><span id="pcount"></span><button class="pgb" id="tocb">Contents</button><button class="pgb" id="next">Next page</button></div></div></div>
+    <div class="rtabs" id="rtabs" role="tablist" aria-label="Menus" aria-orientation="vertical"></div>
+   </div>
+  </div>
+ </div>
+ <p class="hint" id="hint">Click the folder to open it</p>
+ <button class="again" id="closeF" hidden>Close the folder</button>
+</main>
+<footer class="foot">GMUN session guide. Made for the GIMFL Model United Nations club.</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const ARC="https://padlet.com/mmeeaooww/gmun-archive-s024xj23dugncsygw7n3";
+const IG="https://www.instagram.com/gmun_gimfl?cnvx=MXE5Y2RxaHBwcTA5eQ==",SCH="https://gimfl-h.gne.go.kr/gimfl-h/cm/cntnts/cntntsView.do?mi=504652&cntntsId=9061";
+const LOGO=$("#lg").src;
+document.documentElement.style.setProperty("--logo",`url(${LOGO})`);
+document.querySelectorAll("img[data-logo]").forEach(i=>i.src=LOGO);
+const dstr=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+document.querySelectorAll(".dt").forEach(e=>e.textContent=dstr);
+document.querySelectorAll(".dt2").forEach(e=>e.textContent=dstr.replace(/,.*/,""));
+
+/* ---------- folder ---------- */
+const book=$("#book"),cover=$("#cover"),hint=$("#hint"),closeF=$("#closeF");
+const mob=()=>matchMedia("(max-width:899px)").matches;
+function openFolder(){if(book.classList.contains("open"))return;book.style.setProperty("--h",cover.offsetHeight+"px");book.classList.add("open");cover.setAttribute("aria-expanded","true");cover.tabIndex=-1;hint.textContent="Use the tabs on the right to switch menus";closeF.hidden=false;if(mob())document.body.style.overflow="hidden";showMenu(M,0);$("#next").focus({preventScroll:true})}
+function closeFolder(){book.classList.remove("open");cover.setAttribute("aria-expanded","false");cover.tabIndex=0;hint.textContent="Click the folder to open it";closeF.hidden=true;document.body.style.overflow="";cover.focus({preventScroll:true})}
+cover.onclick=openFolder;closeF.onclick=closeFolder;$("#rclose").onclick=closeFolder;
+
+/* ---------- content, from the club's rules document ---------- */
+const clip='<svg class="clip" viewBox="0 0 22 64" aria-hidden="true"><use href="#pcs"/></svg>';
+const sig='<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 28c10-22 16-22 12-4s6 6 14-8c6-10 4 8 12 4s10-14 14-8-6 14 4 10 16-6 22-12" fill="none" stroke="#0b1f4b" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const receipt=(head,rows)=>`<div class="rw">${clip}<div class="rcpt"><b class="rh">${head}</b><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><div class="sg">${sig}</div></div></div>`;
+const foot=n=>`<div class="exf" aria-hidden="true"><span>M _ 1</span><span>12938</span><span>${n}</span></div>`;
+const R=[
+["Roles","Four kinds of people share the room.","Who is who",[
+ "<b>Chair.</b> Leads and manages the session, keeps debate smooth and makes sure delegates follow the Rules of Procedure. Usually your club president.",
+ "<b>Vice Chair.</b> Monitors the proceedings and supports the Chair. Does not generally lead the discussion.",
+ "<b>Delegate.</b> Represents an assigned country or organisation and states its position on the agenda.",
+ "<b>Admin staff.</b> Practical and administrative support. Most of the time they carry notes between delegates."],
+ ["Admin staff also work by section: one per section helps with communication, attendance, and collecting and counting votes."],[]],
+["Roll Call","Checks which delegations are present.","Procedure",[
+ "The Chair calls the house to order and announces Roll Call.",
+ "When your country is called, raise your placard and say &#8216;Present&#8217;.",
+ "After everyone responds, the Chair announces attendance and whether there is a quorum."],
+ ["A quorum is the minimum number of delegates needed for the committee to do business. The number depends on conference rules.","Delegates stay in their seats."],
+ [["c","The house, please come to order. The committee is now in session. The session will begin by conducting a Roll Call. When the Chair calls out the delegations in alphabetical order, please respond by raising your placards high and saying present."],["c","The delegate of [Country 1]?"],["s","(Raises placard)"],["d","Present."],["s","(Puts the placard back on the table. The Chair repeats this for every country on the list.)"],["c","With [number] delegates present, we met a quorum. The session will now begin."]]],
+["Opening Speech","Each delegation's first chance to state its position.","Procedure",[
+ "The Chair announces the Opening Speech and the speaking order, often alphabetical.",
+ "Delegates speak in that order.",
+ "When called, approach the podium and speak within the allotted time.",
+ "After speaking, return to your seat."],
+ ["The opening speech is mandatory.","Delegates stay in their position unless the Chair instructs otherwise."],
+ [["c","The house shall move directly to the opening speech. The opening speech is mandatory and is conducted in alphabetical order. We start with the delegate of [Country 1]. The delegate has 60 seconds."],["s","(Delivers the Opening Speech)"],["c","Thank you, delegate. You may go back to your seat."],["c","Now the delegate of [Country 2], please approach the podium."]]],
+["General Speech","Builds a position with arguments, evidence and solutions.","Procedure",[
+ "The Chair opens the General Speakers&#8217; List.",
+ "Delegates who want to speak raise their placards high.",
+ "The Chair records the delegations and announces the order.",
+ "When recognized, each delegate goes to the podium and speaks within the time.",
+ "The list runs until it expires or the committee moves to another procedure."],
+ ["You must be on the General Speakers&#8217; List before you can speak.","Delegates stay in their position unless the Chair instructs otherwise."],
+ [["c","The chair would like to open up the speaker&#8217;s list. Those wishing to be added, please raise your placards high."],["c","The delegate of [Country A], the delegate of [Country B], the delegate of [Country C], in that order."],["c","The Chair recognizes the delegate of [Country A], please approach the podium. The delegate has 90 seconds."],["s","(Delivers the general speech)"],["c","Thank you, delegate. You may go back to your seat."]]],
+["Motions","A formal proposal to change the procedure.","Procedure",[
+ "The Chair opens the floor for motions.",
+ "Delegates who want to propose one raise their placards.",
+ "The Chair recognizes a delegate to state the motion.",
+ "The Chair handles it under the rules. This may include a vote."],
+ ["Examples: a Moderated or an Unmoderated Caucus. Caucuses are discussion periods that focus on particular issues.","Delegates stay in their position unless the Chair instructs otherwise."],
+ [["c","The General Speaker&#8217;s List has expired. At this point, are there any motions in the house?"],["s","(A delegate raises their placard)"],["c","Yes, the delegate of [Country &#945;]."]]],
+["Moderated Caucus","Focused, formal debate on one subtopic.","Procedure",[
+ "A delegate raises their placard when the floor opens for motions and proposes a Moderated Caucus.",
+ "The Chair considers it. If needed, delegates vote.",
+ "Once it passes, the Chair announces the start of the caucus.",
+ "Delegates who want to speak raise their placards. The Chair recognizes one at a time. Stand at your seat and speak. No podium.",
+ "At the end, the delegate who proposed the motion gives a brief concluding statement.",
+ "The caucus ends when its time runs out, or as the rules allow."],
+ ["The motion must give the total duration, the individual speaking time and the topic.","The Chair may call on delegates directly, not only those with raised placards.","A section is a group of delegates seated together. Each usually has one admin staff member."],
+ [["d","Motion to move into a moderated caucus, for the total [time] minutes, individual speaking time of [time] seconds, and for the purpose of discussion about [the agenda]."],["c","That is in order. Are there any other points or motions in the house? Seeing none, the house shall move directly into the voting procedure. Admin staff, please secure the door and note-passing will be temporarily suspended."],["s","(Voting, see Voting.)"],["c","With an overwhelming majority, this motion directly passes. The committee is now in a moderated caucus. Those wishing to speak, please raise your placards high."],["s","(A delegate stands at their seat and speaks)"],["c","Due to the time limit, the chair would like to invite the last speaker. The delegate of [Country &#945;], please stand up and make a statement."],["c","The time for moderated caucus has now elapsed."]]],
+["Unmoderated Caucus","Free movement to negotiate with other delegates.","Procedure",[
+ "A delegate raises their placard when the floor opens for motions and proposes an Unmoderated Caucus.",
+ "The Chair considers it. If needed, delegates vote.",
+ "Once it passes, the Chair announces the start of the caucus.",
+ "Delegates leave their seats, form groups, swap ideas and draft or revise working papers and resolutions.",
+ "The caucus ends when its time runs out. The Chair calls everyone back to order."],
+ ["The motion must give the total duration and the topic only.","There is no speaking order and no individual speaking time."],
+ [["d","Motion to move into an unmoderated caucus, for the total [time] minutes, and for the purpose of discussion about [the agenda]."],["c","That is in order. (Voting follows.) The committee is now in an unmoderated caucus. Delegates are free to leave their seats."],["s","(Delegates move around the room, form groups and negotiate)"],["c","The time for unmoderated caucus has now elapsed. Delegates, please return to seats."]]],
+["Adjournment","Formally ends the session.","Procedure",[
+ "A delegate raises their placard when the floor opens for motions and proposes to adjourn.",
+ "The Chair considers it. Delegates vote if the rules require.",
+ "Once it passes, the Chair announces the adjournment and the session officially ends."],
+ ["Delegates may applaud only after the Chair announces adjournment. Clapping happens only after the formal proceedings have ended."],
+ [["d","Motion to adjourn the session until the next MUN session."],["c","That is in order. (Voting follows.) With an overwhelming majority, this motion directly passes. The session is now over. Clapping is now in order."]]],
+["Voting","How the committee counts a motion.","Procedure",[
+ "The Chair says the house moves into the voting procedure.",
+ "Admin staff secure the door. Note-passing is suspended.",
+ "Delegates who support the motion raise their placards high.",
+ "Each section&#8217;s admin staff counts and reports the number to the Chair.",
+ "The Chair announces the result."],
+ ["Voting works the same way for every motion above."],
+ [["c","Those wishing to vote for this motion, please raise your placards high. Section 1?"],["s","(Admin staff of Section 1 counts the votes and says the number)"],["c","Section 2?"],["s","(Admin staff of Section 2 counts the votes and says the number)"],["c","With an overwhelming majority, this motion directly passes."]]]
+];
+const G1=[["Chair","Leads and manages the committee session. Usually the club president."],["Vice Chair","Monitors the proceedings and supports the Chair on procedure."],["Delegate","Represents a country or organisation and states its position."],["Admin staff","Carries notes between delegates and helps with attendance and votes."]];
+const G2=[["Quorum","The minimum number of delegates needed for the committee to do business."],["Section","A group of delegates seated together, so votes are easier to count."],["Motion","A formal proposal to change procedure or start an activity."],["Caucus","A discussion period that focuses on a particular issue."],["Moderated caucus","Formal debate on one subtopic, with a total time and a speaking time."],["Unmoderated caucus","Free movement to negotiate. No speaking order."],["Placard","The sign you raise to be counted, to speak or to vote."],["Podium","Where delegates stand for opening and general speeches."],["Adjournment","The formal end of a session. Applause is allowed after it."]];
+
+/* ---------- illustrated people ---------- */
+const HAIR="#1c1819";
+function person(o){
+ const sk=o.skin||"#f2cba7",hr=o.hair||HAIR,girl=o.sex=="f",L=n=>`<path d="${n}"`;
+ const st=o.kind=="staff",ch=o.kind=="chair";
+ let back="",front="";
+ const long=o.hs=="long"||o.hs=="longb";
+ if(long)back=`<path d="M14.5 13 C12 34 13.5 50 16 60 L34 60 C36.5 50 38 34 35.5 13Z" fill="url(#hg)"/>`;
+ if(o.hs=="long")front=`<path d="M16 18 C15.2 6 20 2.8 25 2.8 C30 2.8 34.8 6 34 18 L33.4 28 L31.4 15.5 C28.4 12.6 21.6 12.6 18.6 15.5 L16.6 28Z" fill="url(#hg)"/><path d="M15.5 30 C14 42 15 52 17 59 L20.5 59 C19.5 50 19.5 40 20.5 30Z M34.5 30 C36 42 35 52 33 59 L29.5 59 C30.5 50 30.5 40 29.5 30Z" fill="url(#hg)"/>`;
+ if(o.hs=="longb")front=`<path d="M16 19 C15 6 20 2.8 25 2.8 C30 2.8 35 6 34 19 L33.2 27 L32 14 C29 11.2 21 11.2 18 14 L16.8 27Z" fill="url(#hg)"/><path d="M15.5 30 C14.5 40 15.5 50 17.5 58 L21 58 C20 49 20 40 20.8 30Z M34.5 30 C35.5 40 34.5 50 32.5 58 L29 58 C30 49 30 40 29.2 30Z" fill="url(#hg)"/>`;
+ if(o.hs=="bob")front=`<path d="M14.8 25.5 C13.8 6 20 2.8 25 2.8 C30 2.8 36.2 6 35.2 25.5 L31.6 25.5 L31.6 14.5 C28.4 12 21.6 12 18.4 14.5 L18.4 25.5Z" fill="url(#hg)"/>`;
+ if(o.hs=="pony")front=`<path d="M32 8 C41 5 44 16 39 27 C39.5 17 37 11.5 32 11Z" fill="url(#hg)"/><path d="M16.2 17 C15.6 6 20.5 2.8 25 2.8 C30 2.8 34.6 6.2 33.8 17 L33 20 L31.6 15 C28.6 12.2 21.4 12.2 18.4 15 L17 20Z" fill="url(#hg)"/>`;
+ if(o.hs=="short")front=`<path d="M16.4 16 C15.6 5.5 20.6 2.4 25 2.4 C30 2.4 34.6 5.5 33.6 16 L32.4 12.5 L29.6 14.2 L27 10.2 L24 14 L21 10.2 L18.6 13.8Z" fill="url(#hg)"/>`;
+ if(o.hs=="curt")front=`<path d="M16 17 C15 5 20.5 2.4 25 2.4 C30 2.4 35 5 34 17 C31 15 27.6 12 25 8.8 C22.4 12 19 15 16 17Z" fill="url(#hg)"/>`;
+ const pin="url(#pin)";
+ const sleeveFill=st?"#fff":ch?pin:"#fbfaf6";
+ const arm=(m)=>{const x=v=>m?50-v:v;
+  return `<path d="M${x(15)} 30 L${x(11.2)} 32.5 L${x(10.4)} 55.5 L${x(14.8)} 56.5 L${x(16.4)} 36Z" fill="${sleeveFill}"/>${st?`<path d="M${x(10.6)} 50 L${x(15)} 51 L${x(14.9)} 56.6 L${x(10.4)} 55.6Z" fill="#14234f"/>`:""}<ellipse cx="${x(12.6)}" cy="58" rx="2.3" ry="2.9" fill="${sk}"/>`};
+ const torso=st?
+  `<path d="M15 30 C18 28.4 22 28.4 25 29.4 C28 28.4 32 28.4 35 30 L35.6 59 L14.4 59Z" fill="#14234f"/><path d="M21.6 28 L25 35 L28.4 28 L28.4 30 L25 38 L21.6 30Z" fill="#fff"/><path d="M15 31 L20.5 29 L20.8 59 L14.4 59Z M35 31 L29.5 29 L29.2 59 L35.6 59Z" fill="#0f1c42"/><path d="M22 41 h6 M22 43.2 h6" stroke="#fff" stroke-width=".9"/><text x="25" y="49.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#fff">G</text><rect x="11.2" y="40" width="4.6" height="4" fill="#d9a928"/>`:
+  ch?
+  `<path d="M15 30 C18 28.4 22 28.4 25 29.4 C28 28.4 32 28.4 35 30 L35.6 59 L14.4 59Z" fill="#fbfaf6"/><path d="M24 33 L26 33 L26.8 36 L25 47 L23.2 36Z" fill="#a3202a"/><path d="M15 30 L22 29 L25 42 L20.4 59 L14.4 59Z M35 30 L28 29 L25 42 L29.6 59 L35.6 59Z" fill="${pin}"/><path d="M15 30 L22 29 L24.2 36 L19 38Z M35 30 L28 29 L25.8 36 L31 38Z" fill="#0b1a3f"/><rect x="28.5" y="40" width="5" height="2.6" fill="#d9a928"/>`:
+  `<path d="M15 30 C18 28.4 22 28.4 25 29.4 C28 28.4 32 28.4 35 30 L35.6 59 L14.4 59Z" fill="#fbfaf6"/><path d="M16 30.6 L21.4 29.6 L25 44 L28.6 29.6 L34 30.6 L34.6 59 L15.4 59Z" fill="#14234f"/><path d="M24 32.6 L26 32.6 L26.8 36 L25 46 L23.2 36Z" fill="#a3202a"/><circle cx="29.6" cy="42" r="1.4" fill="#8fb0e8"/>`;
+ const legs=girl&&!st?
+  `<path d="M16.5 56 L33.5 56 L38.5 86 L11.5 86Z" fill="${pin}"/><path d="M17 56 L33 56 L34 62 L16 62Z" fill="#0f1c42" opacity=".35"/><rect x="18.4" y="86" width="4.2" height="6" fill="${sk}"/><rect x="27.4" y="86" width="4.2" height="6" fill="${sk}"/><rect x="18.2" y="90" width="4.6" height="4.2" fill="#fff"/><rect x="27.2" y="90" width="4.6" height="4.2" fill="#fff"/><path d="M16.6 94 H23 V98 H15.6Z M27 94 H33.4 V98 H34.4Z" fill="#241f22"/>`:
+  `<path d="M15.6 56 H34.4 L32.8 94 H26.2 L25 68 L23.8 94 H17.2Z" fill="${pin}"/><path d="M16.4 94 H23.6 V98 H15.4Z M26.4 94 H33.6 V98 H34.6Z" fill="#241f22"/>`;
+ const hand=`<g class="nt"><rect x="6" y="55" width="9" height="7" rx=".6" fill="#fff" stroke="#8d9ab8" stroke-width=".5" transform="rotate(-14 10 59)"/><circle cx="10.5" cy="58.6" r="1.6" fill="#d9a928" stroke="#0b1f4b" stroke-width=".4" transform="rotate(-14 10 59)"/></g>`;
+ const glasses=o.gl?`<g fill="none" stroke="#1c1819" stroke-width=".85"><circle cx="21.2" cy="18.6" r="3.4"/><circle cx="28.8" cy="18.6" r="3.4"/><path d="M24.6 18.4 h.8"/></g>`:"";
+ const face=`<ellipse cx="16.8" cy="18.6" rx="1.6" ry="2.4" fill="${sk}"/><ellipse cx="33.2" cy="18.6" rx="1.6" ry="2.4" fill="${sk}"/><ellipse cx="25" cy="16.6" rx="8.3" ry="9.5" fill="${sk}"/>`;
+ const eyes=o.happy?`<path d="M19.2 18.9 Q21.2 16.9 23.2 18.9 M26.8 18.9 Q28.8 16.9 30.8 18.9" fill="none" stroke="#1b1618" stroke-width="1.1" stroke-linecap="round"/>`:
+  `<ellipse cx="21.2" cy="19" rx="1.35" ry="1.7" fill="#1b1618"/><ellipse cx="28.8" cy="19" rx="1.35" ry="1.7" fill="#1b1618"/><path d="M19.4 17.6 Q21.2 16.4 23 17.6 M27 17.6 Q28.8 16.4 30.6 17.6" fill="none" stroke="#1b1618" stroke-width=".9" stroke-linecap="round"/><circle cx="21.7" cy="18.5" r=".4" fill="#fff"/><circle cx="29.3" cy="18.5" r=".4" fill="#fff"/>`;
+ const mouth=`<path class="m1" d="M23.5 24.4 Q25 25.5 26.5 24.4" fill="none" stroke="#8a4b3f" stroke-width=".8" stroke-linecap="round"/><ellipse class="m2" cx="25" cy="24.6" rx="1.4" ry="1.3" fill="#8a3b36"/>`;
+ const blush=`<ellipse cx="19.4" cy="22.2" rx="2.1" ry="1.3" fill="#e9857a" opacity=".38"/><ellipse cx="30.6" cy="22.2" rx="2.1" ry="1.3" fill="#e9857a" opacity=".38"/>`;
+ const plac=`<g class="pl"><path d="M35.2 30.5 L40.4 22 L40.6 6" fill="none" stroke="${sleeveFill=="#fbfaf6"?"#fbfaf6":"#fff"}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="40.6" cy="7" rx="2.2" ry="2.5" fill="${sk}"/><rect x="28.4" y="-16" width="23" height="15" fill="#f2d572" stroke="#14181f" stroke-width="1"/><text x="39.9" y="-5.6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6.4" font-weight="600" fill="#0b1f4b">${(o.cc||"").slice(0,4).toUpperCase()}</text></g>`;
+ const v=o.view||"f",sh=v=="r"?3.4:v=="l"?-3.4:0,bt=(v=="r"||v=="l")?` transform="translate(25 0) scale(.84 1) translate(-25 0)"`:"";
+ let tors=torso,fr=front,hb="";
+ if(v=="b"){tors=`<path d="M15 30 C18 28.4 22 28.4 25 29.4 C28 28.4 32 28.4 35 30 L35.6 59 L14.4 59Z" fill="#14234f"/><path d="M21.6 28.4 Q25 31 28.4 28.4 L28.4 30 Q25 32.6 21.6 30Z" fill="#fbfaf6"/>`;
+  hb=`<ellipse cx="25" cy="16" rx="8.8" ry="10" fill="url(#hg)"/>`;
+  fr=long?`<path d="M14.6 14 C12.4 36 13.6 52 16 62 L34 62 C36.4 52 37.6 36 35.4 14 Z" fill="url(#hg)"/>`:""}
+ const feat=v=="b"?"":`<g transform="translate(${sh} 0)">${eyes}${blush}${mouth}${glasses}</g>`;
+ return `<svg class="fg" viewBox="0 -16 50 116" aria-hidden="true"><g filter="url(#gr)">${back}<g${bt}>${legs}<rect x="22.4" y="24" width="5.2" height="7" fill="${sk}"/>${tors}<g class="ar">${arm(0)}${arm(1)}</g>${hand}</g>${face}${hb}${fr}</g>${feat}${plac}</svg>`}
+
+/* ---------- the room and the people ---------- */
+const BX=[38,50,62];
+const CT=["Australia","Brazil","Canada","Egypt","France","Japan","Korea","Mexico","Nigeria","Spain","Turkey"];
+const UP=CT.map((c,k)=>k<4?{x:13,y:26+k*13.5,dx:22,dy:26+k*13.5,view:"r"}:k<7?{x:BX[k-4],y:81,dx:BX[k-4],dy:72,view:"b"}:{x:87,y:26+(10-k)*13.5,dx:78,dy:26+(10-k)*13.5,view:"l"});
+const PL=[["Ha-eun Lee","f","bob"],["Joon-seo Han","m","short"],["Yu-na Jung","f","long"],["Tae-yang Oh","m","curt",1],["Da-eun Song","f","pony"],["Seung-min Baek","m","short"],["Chae-won Lim","f","long"],["Ji-ho Yoon","m","curt",1],["Su-bin Kwon","f","longb"],["Hyun-woo Moon","m","short"],["Ye-rin Seo","f","bob"],["Do-yun Jang","m","short",1],["Ha-rin Cho","f","pony"],["Min-seo Bae","f","long"],["Eun-woo Ko","m","curt"]];
+let pk=0;
+const RS=[["","Chair",12,11,"f","longb",0,{kind:"chair"}],["","Vice Chair",27,11,"m","curt",1,{kind:"chair"}],
+...CT.map((c,k)=>{const me=c=="Korea",p=me?["You","m","curt"]:PL[pk++],u=UP[k];return [me?"You":"Delegate "+c,c,u.x,u.y,p[1],p[2],p[3]||0,{...(me?{me:1}:{}),view:u.view,dx:u.dx,dy:u.dy}]}),
+["Admin Staff","Admin Staff",4,40,"m","short",0,{kind:"staff"}],["Admin Staff","Admin Staff",96,52,"f","pony",0,{kind:"staff"}]];
+const SKIN=["#f2cba7","#eec3a0","#f5d3b3","#e9bc98"];
+const POD=[50,13],DOOR=[82,4];
+function legendMap(){
+ let s=`<svg class="fig seatmap" viewBox="0 0 640 400" role="img" aria-label="Seating plan: delegates sit around the outside of a U of desks"><rect x="1.5" y="1.5" width="637" height="397" fill="#fbfdff" stroke="#14181f" stroke-opacity=".45"/><path d="M${12+22/100*616} ${12+23/100*376} V${12+72/100*376} H${12+78/100*616} V${12+23/100*376}" fill="none" stroke="#0b1f4b" stroke-opacity=".12" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><g font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle">`;
+ const bx=(x,y,t,f,c,st)=>{const w=Math.max(38,t.length*5.6+10),py0=12+y/100*376,py=(y==81?py0+(Math.round((x-26)/6.86)%2?9:-3):py0),px=Math.min(628-w/2,Math.max(12+w/2,12+x/100*616));return `<rect x="${px-w/2}" y="${py-11}" width="${w}" height="22" rx="2" fill="${f}" stroke="${st||"#0b1f4b"}" stroke-width="1.2"/><text x="${px}" y="${py+4}" fill="${c}" font-weight="600" font-size="9" text-anchor="middle">${t}</text>`};
+ s+=bx(POD[0],POD[1]+3,"Podium","#d9a928","#0b1f4b")+`<text x="${12+DOOR[0]/100*616}" y="14" font-size="9" fill="#14181f" fill-opacity=".6">Door</text>`;
+ RS.forEach(([n,c,x,y,,,,o])=>{o=o||{};const t=o.kind=="staff"?"Admin Staff":o.me?"Korea":c;
+  s+=bx(x,o.kind=="staff"?46.25:y,t,o.kind=="chair"?"#0b1f4b":o.kind=="staff"?"#dfe6f3":o.me?"#f2d572":"#fff",o.kind=="chair"?"#f2d572":"#0b1f4b",o.kind=="staff"?"#7482a8":null)});
+ return s+`</g></svg>`}
+const SEATING=legendMap();
+
+const ST=[
+{n:"Roll Call",sd:"Raise your placard and say &#8216;Present&#8217;.",fx:"roll",
+ say:["c","The house, please come to order. The committee is now in session. The session will begin by conducting a Roll Call. When the Chair calls out the delegations in alphabetical order, please respond by raising your placards high and saying present."],
+ qs:[["The Chair calls: &#8216;The delegate of Korea?&#8217; What do you do?",[["Stay seated, raise your placard and say &#8216;Present.&#8217;",1],["Stand up and start a speech",0,"Roll Call is only attendance. Stay seated and say &#8216;Present&#8217;."],["Say &#8216;I am here!&#8217;",0,"Say &#8216;Present&#8217;. Also avoid I, me, we and you in formal speech."]]]],
+ rep:"With 11 delegates present, we met a quorum. The session will now begin."},
+{n:"Opening Speech",sd:"Go to the podium and speak for 60 seconds.",fx:"pod",speech:1,
+ say:["c","The house shall move directly to the opening speech. The opening speech is mandatory and is conducted in alphabetical order. The delegate of Korea, please approach the podium. The delegate has 60 seconds."],
+ qs:[["Build your speech, line 1 of 3. How do you open?",[["The delegation of Korea thanks the Chair and the committee.",1],["Hello everyone, I am the delegate of Korea.",0,"No I, me, we or us in formal speeches. Name your country instead."],["Thank you for listening to me, you guys.",0,"No you or your in formal speeches either."]]],
+  ["Line 2 of 3. State your position.",[["The delegation of Korea believes that climate finance must reach the countries most affected.",1],["We believe our country should lead on climate finance.",0,"&#8216;We&#8217; is not allowed. Say &#8216;the delegation of Korea&#8217;."],["I want all of us to agree on climate finance.",0,"No I, me or us. Name your delegation."]]],
+  ["Line 3 of 3. How do you close?",[["The delegation of Korea looks forward to working with all delegations.",1],["I hope you will all support me.",0,"No I, me or you."],["Thank you, you have been a great audience.",0,"No you or your."]]]],
+ rep:"Thank you, delegate. You may go back to your seat."},
+{n:"Pass a note",sd:"Hand a note to Admin Staff. They deliver it.",fx:"note",
+ say:["s","Admin Staff provide practical and administrative support. Most of the time, they facilitate communication between delegates by delivering notes. You want to ask the delegate of Japan to support your position."],
+ qs:[["Which note is written correctly?",[["Top: Korea \u2192 Japan. Below: your message. Fold the note in half, right below the country names.",1],["Only your message, with no countries written on it.",0,"The note must name your country and the receiver&#8217;s country at the top."],["Korea \u2192 Japan and the message on one line, folded in quarters.",0,"Write the message below the countries and fold the note in half, right below the country names."]]],["How do you get your note to the delegate of Japan?",[["Write the note and hand it to the nearest Admin Staff member to deliver.",1],["Stand up and walk across the room to Japan&#8217;s seat.",0,"Delegates remain in their seats unless the Chair instructs otherwise."],["Toss the note across the room.",0,"Notes travel by Admin Staff, who deliver them between delegates."]]]],
+ rep:"Admin Staff carried your note to Japan and brought the reply back: &#8220;Happy to co-sponsor. Add Japan.&#8221;"},
+{n:"General Speakers' List",sd:"Raise your placard high to join the list.",fx:"raise",amb:["Brazil","Egypt","Can you take the next clause?"],
+ say:["c","The chair would like to open up the speaker's list. Those wishing to be added, please raise your placards high."],
+ qs:[["You want to give a general speech. What do you do?",[["Raise your placard high",1],["Shout &#8216;Add me!&#8217;",0,"Raise your placard and wait to be recognized."],["Walk to the podium",0,"Stay in your position unless the Chair instructs otherwise."]]]],
+ rep:"The delegate of Korea, the delegate of Brazil, in that order."},
+{n:"General Speech",sd:"Argue your position for 90 seconds at the podium.",fx:"pod",
+ say:["c","The delegate of Korea, please approach the podium. The delegate has 90 seconds."],
+ qs:[["What does a general speech do?",[["Develops your position with arguments, evidence and proposed solutions",1],["Repeats the roll call",0,"That is the Roll Call. A general speech builds your position."],["Ends the session",0,"Only the Chair adjourns the session."]]],
+  ["Which sentence follows the rules?",[["The delegation of Korea proposes a shared fund, as the figures show.",1],["You can all see that we need a fund.",0,"No you or we in formal speeches."],["I propose a shared fund.",0,"No I in formal speeches."]]]],
+ rep:"Thank you, delegate. You may go back to your seat."},
+{n:"Motion",sd:"Word a motion with its time and topic.",fx:"raise",amb:["Canada","France","Can we vote on it?"],
+ say:["c","The General Speaker's List has expired. At this point, are there any motions in the house?"],
+ qs:[["Which motion is worded correctly?",[["&#8216;Motion to move into a moderated caucus, for the total 10 minutes, individual speaking time of 30 seconds, and for the purpose of discussion about climate finance.&#8217;",1],["&#8216;Can we please talk about climate for a while?&#8217;",0,"A moderated caucus motion needs total time, speaking time and topic."],["&#8216;I motion for an unmoderated caucus.&#8217;",0,"No &#8216;I&#8217;, and an unmoderated motion still needs total time and topic."]]]],
+ rep:"That is in order. Are there any other points or motions in the house? Seeing none."},
+{n:"Voting",sd:"Admin staff secure the door. Raise your placard to vote.",fx:"vote",vote:1,
+ say:["c","The house shall move directly into the voting procedure. Admin staff, please secure the door and note-passing will be temporarily suspended. Those wishing to vote for this motion, please raise your placards high."],
+ qs:[["The motion is up for a vote and you support it. What do you do?",[["Raise your placard high, then wait for the count",1],["Pass a note to a friend",0,"Note-passing is suspended during voting."],["Walk over to the admin staff",0,"Stay in your seat. Admin staff count each section."]]]],
+ rep:"With an overwhelming majority, this motion directly passes."},
+{n:"Moderated Caucus",sd:"Stand at your seat and speak. No podium.",fx:"stand",
+ say:["c","The committee is now in a moderated caucus. Those wishing to speak, please raise your placards high. Yes, the delegate of Korea?"],
+ qs:[["The Chair recognizes you. What do you do?",[["Stand at your seat and deliver your speech",1],["Walk to the podium",0,"In a moderated caucus you speak from your seat. No podium."],["Stay seated and whisper",0,"Stand up and speak within your individual time."]]]],
+ rep:"Due to the time limit, the chair would like to invite the last speaker. The time for moderated caucus has now elapsed."},
+{n:"Unmoderated Caucus",sd:"Leave your seat and negotiate in groups.",fx:"mingle",
+ say:["c","The motion passes. The committee is now in an unmoderated caucus. Delegates are free to leave their seats."],
+ qs:[["What does an unmoderated caucus motion need to state?",[["The total duration and the topic",1],["Individual speaking time and the topic",0,"There is no individual speaking time in an unmoderated caucus."],["A list of speakers",0,"There is no speaking order in an unmoderated caucus."]]]],
+ rep:"Watch the room: delegates form groups to negotiate and draft resolutions."},
+{n:"Back to order",sd:"Return to your seat when the Chair calls time.",fx:"home",
+ say:["c","The time for unmoderated caucus has now elapsed. Delegates, please return to seats."],
+ qs:[["What do you do now?",[["Return to your seat",1],["Keep negotiating in your group",0,"The Chair has called time. Return to your seat."]]]],
+ rep:"The house is back to order."},
+{n:"Adjournment",sd:"Applaud only after the Chair announces it.",fx:"clap",vote:1,
+ say:["c","There has been a motion to adjourn the session until the next MUN session. Those wishing to vote for this motion, please raise your placards high."],
+ qs:[["When may you applaud?",[["After the Chair announces adjournment",1],["After a great speech",0,"No applause once the session has begun."],["As soon as the vote passes",0,"Wait for the Chair to announce the adjournment."]]]],
+ rep:"The session is now over. Clapping is now in order."}];
+
+/* ---------- pages (fixed size, turned like a book) ---------- */
+const blk=(html,kw)=>({html,kw:!!kw});
+const H2=t=>blk(`<h2 class="h2">${t}</h2>`,1),LEAD=t=>blk(`<p class="lead">${t}</p>`,1),LB=t=>blk(`<h3 class="lb">${t}</h3>`,1);
+const STP=(n,t)=>blk(`<div class="st"><b>${n}</b><span>${t}</span></div>`),NT=t=>blk(`<p class="nt">${t}</p>`);
+const LN=(c,t)=>blk(`<div class="ln ${c}"><b>${{c:"Chair",d:"Delegate",s:"Action"}[c]}</b><span>${t}</span></div>`);
+const GT=(t,d)=>blk(`<div class="gt"><b>${t}</b><span>${d}</span></div>`);
+const rcBox=(h,r)=>blk(`<div class="rcbox">${receipt(h,r)}</div>`);
+const nn=n=>String(n).padStart(2,"0");
+function ruleBlocks(i){const r=R[i],b=[H2(r[0]),LEAD(r[1]),LB(r[2])];r[3].forEach((s,k)=>b.push(STP(i?nn(k+1):"\u2014",s)));
+ if(r[4].length){b.push(LB("Notes"));r[4].forEach(n=>b.push(NT(n)))}
+ if(r[5].length){b.push(LB("Script"));r[5].forEach(([c,t])=>b.push(LN(c,t)))}return b}
+const SD=ST.map(s=>s.sd);
+const MAP=`<svg class="fig" style="max-width:300px" viewBox="0 0 120 70" role="img" aria-label="Folded map"><path d="M2 8l36-5 40 6 40-6v58l-40 6-40-6-36 5z" fill="#efe9d8" stroke="#0b1f4b" stroke-width="1.2"/><path d="M38 3v58M78 9v58" stroke="#0b1f4b" stroke-width=".8" stroke-dasharray="3 3"/><path d="M8 40c20-14 30 6 50-6s34-10 52-2" fill="none" stroke="#0b1f4b" stroke-width="1.2"/><circle cx="84" cy="30" r="5" fill="#d9a928" stroke="#0b1f4b"/></svg>`;
+const btn=(u,t,c="pri")=>blk(`<p style="margin:14px 0 0"><a class="btn ${c}" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></p>`);
+
+const noteEl=(from,to,msg,cls="")=>`<div class="nwrap ${cls}"><div class="note3"><div class="low"><div class="nbody">${msg}</div></div><div class="top"><div class="ncty"><span class="from">${from}</span><span class="arr">&rarr;</span><span class="to">${to}</span></div><i class="fl">fold here</i></div></div></div>`;
+const noteWriter=()=>`<div class="nw"><div class="nctl"><label>To<select id="nto">${CT.filter(c=>c!="Korea").map(c=>`<option${c=="Japan"?" selected":""}>${c}</option>`).join("")}</select></label><label>Message<input id="nmsg" maxlength="46" value="Will you support our clause?"></label><button class="btn pri" data-fold>Fold the note</button></div>${noteEl("Korea","Japan","Will you support our clause?","live")}</div>`;
+const MENUS=[
+ {name:"Start",c:["#ffffff","#0b1f4b"],def:-1,sec:[
+  {tab:"Welcome",title:"Welcome",blocks:()=>[blk(`<img class="wl" src="${LOGO}" alt="GMUN logo">`),H2("Welcome to GMUN"),LEAD("A Model United Nations session is a practice debate. Each student speaks for a country, and the whole room follows the same rules. This folder walks you through one, page by page."),LB("In this folder"),STP("01","<b>Rules.</b> What happens in a session and what to say."),STP("02","<b>Simulate.</b> Sit in the room and run a session yourself."),STP("03","<b>Notes.</b> How to write and fold a passing note."),STP("04","<b>Archive.</b> Scripts from past sessions."),STP("05","<b>Glossary.</b> Roles and terms in plain words."),STP("06","<b>Contact.</b> Find the club."),blk(`<p class="gobar"><button class="btn pri" data-go="1">Read the rules</button><button class="btn" data-go="2">Try the simulation</button></p>`)]},
+  {tab:"How it works",title:"Using the folder",blocks:()=>[H2("Turning pages"),LEAD("This folder works like a book."),STP("01","Use <b>Next page</b> and <b>Previous page</b> at the bottom of every page. The arrow keys work too."),STP("02","Each menu is a tab on the right edge. Click a tab to jump to that menu."),STP("03","The first page of a menu is its contents. Use the <b>Contents</b> button to come back to it."),rcBox("REMINDER",[["TO:","every delegate"],["SAY:","the delegation of [Country]"],["NOT:","I, we, you"]])]}]},
+ {name:"Rules",c:["#d9a928","#0b1f4b"],def:-1,sec:[
+  {tab:"Basics",title:"Basics",blocks:()=>[H2("General rules"),LEAD("Two rules apply from the moment the session begins."),STP("01","Delegates may not applaud once the session has officially begun. Applause is allowed only after the Chair announces adjournment."),STP("02","In formal speeches, do not use I, me, we, us, you or your. Say &#8220;the delegation of [Country]&#8221; instead."),rcBox("REMINDER",[["TO:","every delegate"],["SAY:","the delegation of [Country]"],["NOT:","I, we, you"]])]},
+  {tab:"Roles",title:"Roles",blocks:()=>ruleBlocks(0)},
+  {tab:"Roll call",title:"Roll Call",blocks:()=>ruleBlocks(1)},
+  {tab:"Opening",title:"Opening Speech",blocks:()=>ruleBlocks(2)},
+  {tab:"General",title:"General Speech",blocks:()=>ruleBlocks(3)},
+  {tab:"Motions",title:"Motions",blocks:()=>ruleBlocks(4)},
+  {tab:"Caucuses",title:"Caucuses",blocks:()=>[...ruleBlocks(5),...ruleBlocks(6)]},
+  {tab:"Adjourn",title:"Adjournment",blocks:()=>ruleBlocks(7)},
+  {tab:"Voting",title:"Voting",blocks:()=>ruleBlocks(8)}]},
+ {name:"Simulate",c:["#4a90d9","#ffffff"],def:-1,sec:[
+  {tab:"Seating",title:"Seating",blocks:()=>[H2("The room"),LEAD("Delegates sit around the outside of a U of desks, facing in."),blk(SEATING),GT("Chair and Vice Chair","They sit at the top left, lead the session and watch the rules. In Roll Call the Chair calls the delegates in order, starting with the one nearest the Chair."),GT("Delegates","They sit around the outside of the U. You are the delegate of Korea."),GT("Admin Staff","They stand behind the delegates, deliver notes and count votes.")]},
+  {tab:"Stages",title:"Stages",blocks:()=>[H2(ST.length+" stages"),LEAD("This is what you will do, in order."),...ST.map((s,k)=>STP(nn(k+1),`<b>${s.n}.</b> ${SD[k]}`))]},
+  {tab:"Play",title:"Play",game:true}]},
+ {name:"Notes",c:["#0b1f4b","#f2d572"],def:-1,sec:[
+  {tab:"Format",title:"The format",blocks:()=>[H2("Passing a note"),LEAD("Delegates talk quietly by notes. Admin Staff deliver them. Every note looks the same."),blk(noteEl("Korea","Japan","Will Japan co-sponsor our clause?","ex")),NT("The countries go at the top. The message goes below. The fold sits right below the country names.")]},
+  {tab:"Steps",title:"The steps",blocks:()=>[H2("Writing it"),LEAD("Five short steps."),STP("01","Write your country, an arrow, then the receiver&#8217;s country at the top. Example: <b>Korea &rarr; Japan</b>."),STP("02","Write what you want to say below the country names."),STP("03","Fold the bottom half up and over to the front, along the line right below the country names."),STP("04","Give the note to the nearest Admin Staff member. They carry it to the receiver and bring back any reply."),STP("05","Do not pass notes while the committee votes. Note-passing is suspended and Admin Staff secure the door."),NT("Stay in your seat while the note travels.")]},
+  {tab:"Try it",title:"Try it",blocks:()=>[H2("Write one"),LEAD("Pick the receiver, write your message, then fold it."),blk(noteWriter())]}]},
+ {name:"Archive",c:["#4a90d9","#ffffff"],def:-1,sec:[
+  {tab:"Scripts",title:"Past scripts",blocks:()=>[H2("Past scripts"),LEAD("Every script from our earlier sessions is saved in one place. Read them to see how past delegates spoke, passed notes and moved motions."),STP("01","Tap the button to open the archive in a new tab."),STP("02","Pick a session to read its scripts."),btn(ARC,"Open the script archive"),rcBox("ARCHIVE",[["WHAT:","scripts from past sessions"],["WHERE:","Padlet, opens in a new tab"],["USE:","read, then write your own"]])]}]},
+ {name:"Glossary",c:["#ffffff","#0b1f4b"],def:-1,sec:[
+  {tab:"Roles",title:"Roles",blocks:()=>[H2("Roles"),LEAD("Who is in the room."),...G1.map(([t,d])=>GT(t,d))]},
+  {tab:"Terms",title:"Key terms",blocks:()=>[H2("Key terms"),LEAD("The words the rules document uses."),...G2.map(([t,d])=>GT(t,d))]}]},
+ {name:"Contact",c:["#f2d572","#0b1f4b"],def:-1,sec:[
+  {tab:"Instagram",title:"Instagram",blocks:()=>[H2("Instagram"),LEAD("Want to join or have a question? Send the club a message. It is the quickest way to reach us."),btn(IG,"Open @gmun_gimfl"),rcBox("CONTACT",[["TO:","GMUN members, new and old"],["WHERE:","Instagram, @gmun_gimfl"],["WHEN:","any time, we reply"]])]},
+  {tab:"School",title:"The school",blocks:()=>[H2("The school"),LEAD("The school that hosts the club has an official website with more about the school."),blk(MAP),btn(SCH,"Open school website","")]},
+  {tab:"Credit",title:"Credit",blocks:()=>[H2("Credit"),LEAD("This website was made in 2026 by Shin Ji-woo, Vice Head of the 21st cohort of GMUN."),rcBox("CREDIT",[["MADE BY:","Shin Ji-woo"],["ROLE:","Vice Head, 21st cohort, 2026"]])]}]}
+];
+
+/* ---------- the simulation ---------- */
+function buildGame(){const g=E("div","game");let i,qi,sc,tot,tried,busy,ds,timers=[],chosen=[];
+ const total=ST.reduce((a,s)=>a+s.qs.length,0);
+ const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+ function start(){timers.forEach(clearTimeout);timers=[];i=0;qi=0;sc=0;tried=false;busy=0;chosen=[];
+  g.dataset.ph="0";
+  g.innerHTML=`<div class="gtop"><div class="seg">${ST.map(()=>"<i></i>").join("")}</div><p class="gst"></p></div><div class="gbody"><div class="groom"><div class="room"><svg class="utab" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 23 V72 H78 V23" fill="none" stroke="rgba(11,31,75,.07)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M22 23 V72 H78 V23" fill="none" stroke="rgba(217,169,40,.5)" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="dais"></div><div class="pod"><b>Podium</b></div><div class="doorx">Door</div><div class="lamp"><i></i><span>Notes open</span></div><div class="tally"></div></div><p class="gleg">You are the delegate of Korea, with the gold desk.</p></div><div class="gtext"><div class="say"></div><button class="btn pri ans">Answer the Chair</button><div class="qa"><div class="qn"></div><div class="q"></div><div class="opts"></div><div class="hint2" aria-live="polite"></div></div><div class="rep"></div></div></div>`;
+  const room=$(".room",g),tl=$(".tally",g),lamp=$(".lamp",g);
+  ds=RS.map(([n,c,x,y,sx,hs,gl,o],k)=>{o=o||{};const kind=o.kind||"d",d=E("div","pp "+kind+(o.me?" me":"")+(kind=="staff"?" free":""));
+   d.nm=n;d.cc=c;d.hx=x;d.hy=y;d.cur=[x,y];d.k=kind;d.me=!!o.me;d.side=y>85?"u":x<50?"l":"r";
+   d.innerHTML=`<div class="fgw">${person({sex:sx,hs,gl,skin:SKIN[k%4],kind:o.kind,cc:c,view:o.view})}</div>${kind=="d"?`<div class="seat"></div>`:""}${kind=="chair"?`<div class="desk"><b>${c}</b></div>`:""}<div class="nm">${o.me?"You":kind=="d"?"Delegate":kind=="staff"?"Admin Staff":c}</div><div class="bub b${d.side}"></div>`;
+   if(kind=="d"){const dk=E("div","dk"+(o.me?" me":""),`<b>${c}</b>`);dk.style.left=o.dx+"%";dk.style.top=o.dy+"%";room.append(dk)}
+   d.bub=d.querySelector(".bub");go(d,x,y);room.append(d);return d});
+  const me=ds.find(d=>d.me),dl=ds.filter(d=>d.k=="d"),st=ds.filter(d=>d.k=="staff"),by=c=>ds.find(d=>d.cc==c),ch=ds[0],al=dl.slice().sort((a,b)=>a.cc.localeCompare(b.cc));
+  const tm=(f,t)=>timers.push(setTimeout(f,t)),back=()=>ds.forEach(d=>{if(d.k=="staff"){go(d,...d.cur)}else{go(d,d.hx,d.hy);d.classList.remove("free")}});
+  const sayB=(d,t,ms)=>{d.bub.innerHTML=t;d.classList.add("sp");d.classList.add("talk");tm(()=>{d.classList.remove("sp","talk")},ms||1800)};
+  const clearAll=()=>{timers.forEach(clearTimeout);timers=[];room.classList.remove("mg");ds.forEach(d=>d.classList.remove("up","sp","talk","carry","clap","away"));tl.classList.remove("on");back()};
+  const walk=(d,x,y)=>{d.classList.add("walk");go(d,x,y);tm(()=>d.classList.remove("walk"),1350)};
+  const home=s=>s.cur,near=d=>d.side=="u"?[d.hx,62]:d.side=="l"?[32,d.hy]:[68,d.hy];
+  const staffFor=d=>d.hx<50?st[0]:st[1];
+  const setLamp=off=>{lamp.classList.toggle("off",off);lamp.querySelector("span").textContent=off?"Notes suspended":"Notes open"};
+  function carry(a,b,t0,text,after){const s=staffFor(a);tm(()=>{s.busy=1;s.classList.add("away")},t0);tm(()=>{s.busy=0;s.classList.remove("away")},t0+5300);
+   tm(()=>{sayB(a,"&#9998; "+text,1500)},t0);tm(()=>walk(s,...near(a)),t0+300);
+   tm(()=>s.classList.add("carry"),t0+1700);tm(()=>walk(s,...near(b)),t0+1900);
+   tm(()=>{s.classList.remove("carry");sayB(b,"Note received",1400)},t0+3350);tm(()=>walk(s,...home(s)),t0+4100);
+   if(after)tm(after,t0+4000);return t0+5400}
+  const FX={roll(){const T=560;al.forEach((d,k)=>{tm(()=>sayB(ch,d.cc+"?",700),k*T);tm(()=>{d.classList.add("up");sayB(d,"Present",800)},k*T+260);tm(()=>d.classList.remove("up"),k*T+900)});return al.length*T},
+   pod(){me.bub.className="bub br";me.classList.add("free");walk(me,POD[0],POD[1]+1);const L=(ST[i].speech?chosen[0]:chosen[chosen.length-1])||"The delegation of Korea believes in cooperation.";tm(()=>sayB(me,L.replace(/^The delegation of Korea/,"The delegation of Korea"),2600),1500);tm(()=>{me.classList.remove("free");walk(me,me.hx,me.hy);me.bub.className="bub bu"},4400);return 4600},
+   note(){const j=by("Japan");let t=carry(me,j,200,"Will Japan co-sponsor?");t=carry(j,me,t-600,"Happy to. Add Japan.");return t},
+   raise(){[me,by("Brazil"),by("Spain")].forEach(d=>d.classList.add("up"));tm(()=>ds.forEach(d=>d.classList.remove("up")),2200);return 2200},
+   vote(){st.forEach(x=>{x.busy=1;tm(()=>{x.busy=0},6600)});setLamp(1);tm(()=>setLamp(0),6800);walk(st[0],DOOR[0]-5,DOOR[1]+15);walk(st[1],DOOR[0]+5,DOOR[1]+15);sayB(st[0],"Door secured",1700);
+    tm(()=>dl.forEach(d=>d.classList.add("up")),1700);tm(()=>{walk(st[0],27,62);walk(st[1],73,62)},2600);tm(()=>{tl.innerHTML="Section 1: 6<br>Section 2: 5<br><b>11 of 11</b>";tl.classList.add("on")},4100);
+    tm(()=>{dl.forEach(d=>d.classList.remove("up"));tl.classList.remove("on");st.forEach(s=>walk(s,...home(s)))},6300);return 6500},
+   stand(){me.classList.add("free");sayB(me,"The delegation of Korea supports a clear time limit for each speaker.",3000);tm(()=>me.classList.remove("free"),3400);return 3400},
+   mingle(){room.classList.add("mg");const cc=[[36,40],[64,40],[36,60],[64,60]],of=[[-7,-5],[7,-5],[-7,6],[7,6]];dl.forEach((d,k)=>{d.classList.add("free");const c=cc[k%4],o=of[Math.floor(k/4)];walk(d,c[0]+o[0],c[1]+o[1]);if(k%2)d.classList.add("talk")});return 2500},
+   home(){back();return 1500},
+   clap(){setLamp(1);tm(()=>setLamp(0),3000);dl.forEach(d=>d.classList.add("up"));tm(()=>{ds.forEach(d=>d.classList.remove("up"));ds.forEach(d=>{if(d.k!="chair")d.classList.add("clap")});sayB(ch,"The session is now adjourned.",2200)},2000);tm(()=>ds.forEach(d=>d.classList.remove("clap")),4600);return 4600}};
+  clearInterval(g.pt);g.pt=setInterval(()=>{if(!g.isConnected||g.dataset.ph=="end")return;st.forEach((x,k)=>{if(x.busy||Math.random()<.35)return;const ys=[28,40,52,64].filter(v=>v!=x.cur[1]),y=ys[Math.floor(Math.random()*ys.length)],xx=k?96:4;x.cur=[xx,y];walk(x,xx,y)})},3200);
+  const ln=(c,t)=>`<div class="ln ${c}"><b>${{c:"Chair",d:"You",s:"Action"}[c]}</b><span>${t}</span></div>`;
+  $(".ans",g).onclick=()=>{g.dataset.ph="1"};
+  function step(){if(i>=ST.length)return end();clearAll();tried=false;busy=0;qi=0;chosen=[];g.dataset.ph="0";const s=ST[i];
+   [...$(".seg",g).children].forEach((x,k)=>x.className=k<i?"d":k==i?"c":"");
+   $(".gst",g).textContent=`Step ${i+1} of ${ST.length}: ${s.n}`;setLamp(0);
+   $(".say",g).innerHTML=ln(s.say[0],s.say[1]);$(".rep",g).innerHTML="";
+   if(s.amb){const[a,b,t]=s.amb;tm(()=>carry(by(a),by(b),0,t),900)}
+   if(s.fx=="mingle"||s.fx=="home")FX[s.fx]();
+   question()}
+  function question(){const s=ST[i],q=s.qs[qi];tried=false;busy=0;
+   $(".qn",g).textContent=s.qs.length>1?`Question ${qi+1} of ${s.qs.length}`:"";
+   $(".q",g).innerHTML=q[0];const h=$(".hint2",g);h.textContent="";h.className="hint2";
+   const ops=$(".opts",g);ops.innerHTML="";shuf(q[1]).forEach(o=>{const x=E("button","opt",o[0]);x.onclick=()=>pick(x,o);ops.append(x)})}
+  function pick(x,o){if(busy)return;const h=$(".hint2",g),s=ST[i];
+   if(o[1]){busy=1;if(!tried)sc++;x.classList.add("ok");chosen.push(o[0]);
+    if(qi<s.qs.length-1){h.className="hint2 good";h.textContent="Correct.";tm(()=>{qi++;question()},750);return}
+    if(s.fx!="mingle"&&s.fx!="home"){const d=FX[s.fx]();}
+    g.dataset.ph="2";
+    let r=s.speech?chosen.map(t=>ln("d",t)).join(""):"";r+=ln("c",s.rep);
+    $(".rep",g).innerHTML=r;const n=E("button","btn pri",i==ST.length-1?"Finish":"Next step");n.style.marginTop="14px";n.onclick=()=>{i++;step()};$(".rep",g).append(n);n.focus({preventScroll:true})}
+   else{tried=true;x.classList.add("no");h.className="hint2 bad";h.innerHTML=o[2]}}
+  function end(){clearAll();g.dataset.ph="end";g.innerHTML=`<div class="gend"><div class="cert"><img src="${LOGO}" alt=""><div class="exh">Delegate certificate</div><p>You ran a full session from Roll Call to Adjournment.</p><p style="font:400 12px/1.5 var(--mono)">${sc} of ${total} answers right on the first try.</p></div><button class="btn" id="again">Run it again</button></div>`;$("#again",g).onclick=start}
+  step()}
+
+ start();return g}
+const GAME=buildGame();
+
+/* ---------- the folder as a book: menus are tabs on the right, pages turn ---------- */
+const pgbody=$("#pgbody"),rtabs=$("#rtabs");
+let M=0,P2=[],pi=0;const lastSec=MENUS.map(m=>m.def);
+const toEl=h=>{const t=document.createElement("template");t.innerHTML=h;return t.content.firstElementChild};
+function paginate(blocks,title){const pages=[];let cur=[];const run=()=>blk(`<p class="run">${title}, continued</p>`);
+ const paint=a=>{pgbody.innerHTML="";a.forEach(x=>pgbody.append(toEl(x.html)))},fits=()=>{const l=pgbody.lastElementChild;return !l||(pgbody.scrollHeight<=pgbody.clientHeight+1&&l.getBoundingClientRect().bottom<=pgbody.getBoundingClientRect().bottom-(innerWidth<900?20:0))};
+ pgbody.innerHTML="";
+ for(const b of blocks){pgbody.append(toEl(b.html));cur.push(b);
+  if(!fits()){pgbody.removeChild(pgbody.lastChild);cur.pop();const carry=[];while(cur.length&&cur[cur.length-1].kw)carry.unshift(cur.pop());
+   if(cur.length&&!(cur.length==1&&cur[0].html.startsWith('<p class="run"'))){pages.push(cur)}
+   cur=[run(),...carry,b];paint(cur);if(!fits()){cur.shift();paint(cur)}}}
+ if(cur.length)pages.push(cur);pgbody.innerHTML="";return pages.map(p=>p.map(b=>b.html).join(""))}
+function layout(){P2=[];$("#pager").hidden=false;const m=MENUS[M],body=[];
+ m.sec.forEach((s,si)=>{if(s.game){body.push({s:si,game:true});return}paginate(s.blocks(),s.title).forEach(h=>body.push({s:si,html:h}))});
+ let toc=[];
+ if(m.sec.length>=3){const first=m.sec.map((s,si)=>body.findIndex(p=>p.s==si));let n=1;
+  for(let t=0;t<3;t++){const tb=[H2("Contents"),LEAD("Pick a section, or turn the page to read in order."),...m.sec.map((s,si)=>blk(`<button class="toc" data-s="${si}"><span>${s.title}</span><i>page ${first[si]+n+1}</i></button>`))];
+   toc=paginate(tb,"Contents");if(toc.length==n)break;n=toc.length}}
+ toc.forEach(h=>P2.push({s:-1,html:h}));body.forEach(p=>P2.push(p))}
+function buildTabs(){rtabs.innerHTML="";MENUS.forEach((m,k)=>{const b=E("button","rtab",m.name);b.setAttribute("role","tab");b.style.cssText=`--c:${m.c[0]};--t:${m.c[1]}`;b.onclick=()=>{if(k!=M)showMenu(k,k>M?1:-1)};
+  b.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const j=(k+d+MENUS.length)%MENUS.length;showMenu(j,d);rtabs.children[j].focus()}};rtabs.append(b)})}
+function render(dir){const p=P2[pi];if(!p)return;lastSec[M]=p.s;pgbody.innerHTML="";
+ if(p.game){pgbody.append(GAME);$("#pager").hidden=true}else{pgbody.innerHTML=p.html;$("#pager").hidden=false;
+  $("#pcount").textContent=`Page ${pi+1} of ${P2.length}`;$("#prev").disabled=pi==0;$("#next").disabled=pi==P2.length-1;$("#tocb").hidden=P2[0].s!=-1||p.s==-1}
+ pgbody.classList.remove("tn","tp");if(dir){void pgbody.offsetWidth;pgbody.classList.add(dir>0?"tn":"tp")}
+ [...rtabs.children].forEach((b,j)=>{b.setAttribute("aria-selected",j==M);b.tabIndex=j==M?0:-1});
+ $("#stamp").textContent="File \u2116"+nn(M+1)}
+function showMenu(m,dir){M=m;layout();let k=P2.findIndex(p=>p.s==lastSec[M]);pi=k<0?0:k;render(dir||0)}
+function turn(d){const n=pi+d;if(n<0||n>=P2.length||P2[pi].game)return;pi=n;render(d)}
+const isOpen=()=>book.classList.contains("open");
+function relayout(){if(!isOpen())return;const s=P2[pi]?P2[pi].s:-1;layout();let k=P2.findIndex(p=>p.s==s);pi=k<0?0:k;render(0)}
+buildTabs();
+$("#prev").onclick=()=>turn(-1);$("#next").onclick=()=>turn(1);$("#tocb").onclick=()=>{pi=0;render(-1)};
+pgbody.addEventListener("input",e=>{const w=e.target.closest(".nw");if(!w)return;w.querySelector(".nbody").textContent=w.querySelector("#nmsg").value;w.querySelector(".to").textContent=w.querySelector("#nto").value});
+pgbody.addEventListener("change",e=>{const w=e.target.closest(".nw");if(w)w.querySelector(".to").textContent=w.querySelector("#nto").value});
+pgbody.addEventListener("click",e=>{const f=e.target.closest("[data-fold]");if(f){const n=f.closest(".nw").querySelector(".nwrap");n.classList.toggle("folded");f.textContent=n.classList.contains("folded")?"Unfold the note":"Fold the note";return}
+const t=e.target.closest(".toc,[data-go]");if(!t)return;
+ if(t.dataset.go){showMenu(+t.dataset.go,1);return}
+ pi=Math.max(0,P2.findIndex(p=>p.s==+t.dataset.s));render(1)});
+addEventListener("keydown",e=>{if(!isOpen())return;const tg=document.activeElement.tagName;if(e.key=="Escape")closeFolder();else if(e.key=="ArrowRight"&&!/INPUT|TEXTAREA/.test(tg)&&!document.activeElement.closest(".rtabs"))turn(1);else if(e.key=="ArrowLeft"&&!document.activeElement.closest(".rtabs"))turn(-1)});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(relayout,150)});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>setTimeout(relayout,50));
+function go(d,x,y){d.style.left=x+"%";d.style.top=y+"%"}
+</script></body></html>
